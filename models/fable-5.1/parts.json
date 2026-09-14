@@ -1,0 +1,189 @@
+{
+  "approach": "Claude",
+  "currency": "USD",
+  "asOf": "2026-09-11",
+  "total": 231.86,
+  "includesTaxAndShipping": false,
+  "pricingNote": "September 11, 2026 source estimate. Pack prices include spare parts. Current prices, stock and delivery depend on the retailer and destination.",
+  "leadTime": "Source estimate: 2–5 days for parts, plus about 3 hours assembly and software setup.",
+  "parts": [
+    {
+      "id": 1,
+      "name": "Waveshare 2\" LCD Module, 320×240 IPS, ST7789, SPI (cable included)",
+      "role": "Face",
+      "retailer": "Amazon",
+      "asin": "B081NBBRWS",
+      "quantity": 1,
+      "price": 18.99,
+      "url": "https://www.amazon.com/dp/B081NBBRWS"
+    },
+    {
+      "id": 2,
+      "name": "Deegoo-FPV MG996R metal-gear servo, 4-pack (2 used + 2 spares)",
+      "role": "Pan + tilt",
+      "retailer": "Amazon",
+      "asin": "B07MFK266B",
+      "quantity": 1,
+      "price": 17.29,
+      "url": "https://www.amazon.com/dp/B07MFK266B"
+    },
+    {
+      "id": 3,
+      "name": "elechawk aluminium pan/tilt bracket set with bearings, 2 sets",
+      "role": "Gimbal + foot plate",
+      "retailer": "Amazon",
+      "asin": "B07PQ12TXS",
+      "quantity": 1,
+      "price": 13.99,
+      "url": "https://www.amazon.com/dp/B07PQ12TXS"
+    },
+    {
+      "id": 4,
+      "name": "HiLetgo PCA9685 16-ch I2C servo driver",
+      "role": "Jitter-free servo PWM, servo power rail",
+      "retailer": "Amazon",
+      "asin": "B01D1D0CX2",
+      "quantity": 1,
+      "price": 8.99,
+      "url": "https://www.amazon.com/dp/B01D1D0CX2"
+    },
+    {
+      "id": 5,
+      "name": "16-LED WS2812B ring, 2-pack (JST leads)",
+      "role": "Underlight, 32 LEDs",
+      "retailer": "Amazon",
+      "asin": "B08PCP6RY7",
+      "quantity": 1,
+      "price": 12.99,
+      "url": "https://www.amazon.com/dp/B08PCP6RY7"
+    },
+    {
+      "id": 6,
+      "name": "Hammond 1591DSBK ABS box 150×80×46 mm, black",
+      "role": "Head",
+      "retailer": "Amazon",
+      "asin": "B0195V3YMA",
+      "quantity": 1,
+      "price": 10.04,
+      "url": "https://www.amazon.com/dp/B0195V3YMA"
+    },
+    {
+      "id": 7,
+      "name": "Gator GFW-MIC-0501 desktop mic stand, 149 mm cast-iron base, 241–368 mm post",
+      "role": "Base + arm",
+      "retailer": "Amazon",
+      "asin": "B08VC446S3",
+      "quantity": 1,
+      "price": 15.99,
+      "url": "https://www.amazon.com/dp/B08VC446S3"
+    },
+    {
+      "id": 8,
+      "name": "Frienda 5/8\"-27 → 1/4\"-20 adapters, 4-pack",
+      "role": "Stand → gimbal",
+      "retailer": "Amazon",
+      "asin": "B095CG8F9M",
+      "quantity": 1,
+      "price": 6.99,
+      "url": "https://www.amazon.com/dp/B095CG8F9M"
+    },
+    {
+      "id": 9,
+      "name": "1/4\"-20 stainless nylon-insert lock nuts, 50",
+      "role": "Gimbal foot",
+      "retailer": "Amazon",
+      "asin": "B078NMHM8Q",
+      "quantity": 1,
+      "price": 6.26,
+      "url": "https://www.amazon.com/dp/B078NMHM8Q"
+    },
+    {
+      "id": 10,
+      "name": "BTF-LIGHTING 5 V 8 A power supply, ETL listed, 5.5×2.1 mm",
+      "role": "The one power supply",
+      "retailer": "Amazon",
+      "asin": "B0G4KLQKR9",
+      "quantity": 1,
+      "price": 25.99,
+      "url": "https://www.amazon.com/dp/B0G4KLQKR9"
+    },
+    {
+      "id": 11,
+      "name": "5.5×2.1 mm DC jack → screw-terminal adapters, 20-pack",
+      "role": "Power inlet",
+      "retailer": "Amazon",
+      "asin": "B0BV65FG84",
+      "quantity": 1,
+      "price": 6.99,
+      "url": "https://www.amazon.com/dp/B0BV65FG84"
+    },
+    {
+      "id": 12,
+      "name": "WAGO 221 lever nuts, 12-pc assortment",
+      "role": "+5 V and GND buses",
+      "retailer": "Amazon",
+      "asin": "B0CJ5QF4Z2",
+      "quantity": 1,
+      "price": 12.45,
+      "url": "https://www.amazon.com/dp/B0CJ5QF4Z2"
+    },
+    {
+      "id": 13,
+      "name": "ELEGOO Dupont jumper wires, 120 (M-M, M-F, F-F)",
+      "role": "Signal wiring",
+      "retailer": "Amazon",
+      "asin": "B01EV70C78",
+      "quantity": 1,
+      "price": 6.98,
+      "url": "https://www.amazon.com/dp/B01EV70C78"
+    },
+    {
+      "id": 14,
+      "name": "TUOFENG 22 AWG silicone wire, red + black, 20 ft",
+      "role": "Power wiring",
+      "retailer": "Amazon",
+      "asin": "B075L5VF6F",
+      "quantity": 1,
+      "price": 5.99,
+      "url": "https://www.amazon.com/dp/B075L5VF6F"
+    },
+    {
+      "id": 15,
+      "name": "M2/M2.5/M3/M4/M5 pan-head screw + nut assortment, 812 pcs",
+      "role": "All fasteners",
+      "retailer": "Amazon",
+      "asin": "B0FG2DQYY7",
+      "quantity": 1,
+      "price": 9.99,
+      "url": "https://www.amazon.com/dp/B0FG2DQYY7"
+    },
+    {
+      "id": 16,
+      "name": "Arducam 5 MP OV5647 camera for Pi 3/4/5 (15-pin cable included)",
+      "role": "Camera",
+      "retailer": "Amazon",
+      "asin": "B012V1HEP4",
+      "quantity": 1,
+      "price": 6.99,
+      "url": "https://www.amazon.com/dp/B012V1HEP4"
+    },
+    {
+      "id": 17,
+      "name": "Raspberry Pi 3 Model A+ — 512 MB",
+      "role": "Compute",
+      "retailer": "PiShop.us",
+      "quantity": 1,
+      "price": 25.0,
+      "url": "https://www.pishop.us/product/raspberry-pi-3-model-a-plus-512mb-ram/"
+    },
+    {
+      "id": 18,
+      "name": "SanDisk 32 GB microSD with Raspberry Pi OS",
+      "role": "Storage",
+      "retailer": "PiShop.us",
+      "quantity": 1,
+      "price": 19.95,
+      "url": "https://www.pishop.us/product/class-10-microsd-card-with-raspberry-pi-os-bookworm-32gb/"
+    }
+  ]
+}

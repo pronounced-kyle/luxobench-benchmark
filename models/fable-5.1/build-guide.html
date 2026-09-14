@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma Assembly Manual</title>
+<style>
+:root{
+  --paper:#EEF1F4; --paper-2:#E3E8ED; --ink:#1B1F24; --ink-2:#3A424C; --muted:#5B6470;
+  --rule:#C9D0D8; --rule-2:#DCE2E8; --accent:#F2A93B; --accent-ink:#8A5A0B; --accent-soft:#FBE7C4;
+  --screen:#0B0D10; --screen-face:#FFFFFF; --good:#2F8F5B; --warn:#B4531A; --code-bg:#E6EAEF;
+  --shadow:0 1px 0 rgba(27,31,36,.06);
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181C; --paper-2:#1C2026; --ink:#E8E6E1; --ink-2:#C9C6BF; --muted:#8E96A0;
+    --rule:#343B44; --rule-2:#2A3037; --accent:#F2A93B; --accent-ink:#F7C878; --accent-soft:#3A2C12;
+    --screen:#05060A; --code-bg:#20252C; --good:#5CC48A; --warn:#F09A5E; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181C; --paper-2:#1C2026; --ink:#E8E6E1; --ink-2:#C9C6BF; --muted:#8E96A0;
+  --rule:#343B44; --rule-2:#2A3037; --accent:#F2A93B; --accent-ink:#F7C878; --accent-soft:#3A2C12;
+  --screen:#05060A; --code-bg:#20252C; --good:#5CC48A; --warn:#F09A5E; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration-color:var(--rule)}
+a:hover{text-decoration-color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,kbd,pre,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:3px}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:4px;overflow-x:auto;line-height:1.5;margin:12px 0}
+pre code{background:none;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.005em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px);line-height:.95;font-weight:700}
+h2{font-size:32px;line-height:1.05;margin:0 0 6px}
+h3{font-size:22px;line-height:1.1;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 12px}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* header */
+header.top{border-bottom:1px solid var(--rule);background:var(--paper)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;padding:44px 0 34px}
+.hero .lede{max-width:62ch;font-size:18px;color:var(--ink-2);margin-top:14px}
+.hero .lede p{margin-bottom:8px}
+.face{background:var(--screen);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 6px #1a1d22}
+.face svg{width:82%;height:auto}
+.face .glow{position:absolute;left:8%;right:8%;bottom:-16px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(242,169,59,.75), rgba(242,169,59,0) 70%)}
+.specs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.specs div{padding:12px 14px 12px 0;border-right:1px solid var(--rule-2);margin-right:14px}
+.specs div:last-child{border-right:0}
+.specs .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--display);font-weight:600}
+.specs .v{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.specs .s{font-size:13px;color:var(--muted)}
+/* layout */
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:36px 0 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px}
+nav.toc .eyebrow{margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+nav.toc li a{display:block;padding:6px 0 6px 14px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+nav.toc li a:hover{color:var(--ink);border-left-color:var(--accent)}
+nav.toc li a span{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+main{min-width:0}
+section.ch{padding:10px 0 34px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+section.ch:last-child{border-bottom:0}
+.ch-head{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline;margin-bottom:14px}
+.ch-num{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.ch-meta{font-size:13px;color:var(--muted);margin-top:4px}
+.prose{max-width:68ch}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 12px}
+.prose li{margin-bottom:5px}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps>li{display:grid;grid-template-columns:44px minmax(0,1fr) 220px;gap:16px;padding:16px 0;border-top:1px solid var(--rule-2)}
+.steps>li:first-child{border-top:0}
+.steps>li::before{counter-increment:step;content:counter(step);font-family:var(--display);font-weight:600;font-size:26px;line-height:1;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.steps .t{font-weight:600;display:block;margin-bottom:3px}
+.steps .aside{font-size:13px;color:var(--muted);border-left:2px solid var(--accent-soft);padding-left:12px;align-self:start}
+.steps .aside b{color:var(--ink-2);font-weight:600}
+.steps .aside .mono{display:block;color:var(--ink-2)}
+/* tables */
+.tbl{overflow-x:auto;margin:14px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule-2);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.mono{white-space:nowrap}
+tr.total td{border-bottom:0;border-top:2px solid var(--rule);font-weight:600}
+.bom td:first-child{width:28px;padding-right:0}
+.bom input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:2px 0 0}
+.bom tr.done td{color:var(--muted)}
+.bom tr.done td.name{text-decoration:line-through;text-decoration-color:var(--rule)}
+.pill{display:inline-block;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--paper-2);color:var(--ink-2)}
+.pill.ok{background:var(--accent-soft);color:var(--accent-ink)}
+/* callouts */
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 4px 4px 0;margin:14px 0;background:var(--paper-2);font-size:15px}
+.note.warn{border-left-color:var(--warn)}
+.note b{font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#1B1F24;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.02em;padding:10px 18px;border-radius:4px;text-decoration:none;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.05)}
+.cta.secondary{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 18px}
+.actions .hint{font-size:13px;color:var(--muted)}
+/* figures */
+figure{margin:18px 0;background:var(--paper-2);border:1px solid var(--rule-2);border-radius:6px;padding:16px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+svg .lbl{font-family:var(--display);font-weight:600;font-size:13px;fill:var(--ink)}
+svg .dim{font-size:10.5px;fill:var(--muted)}
+svg .part{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.2}
+svg .dark{fill:#2A2E34;stroke:#14171B;stroke-width:1.2}
+svg .metal{fill:#B9C1CB;stroke:#5B6470;stroke-width:1.2}
+svg .hole{fill:var(--paper);stroke:var(--accent-ink);stroke-width:1.2}
+svg .wire-p{stroke:#D3452B;stroke-width:2;fill:none}
+svg .wire-g{stroke:#3A424C;stroke-width:2;fill:none}
+svg .wire-s{stroke:var(--accent-ink);stroke-width:1.6;fill:none}
+svg .wire-d{stroke:#3F7BB6;stroke-width:1.6;fill:none}
+svg .dimline{stroke:var(--muted);stroke-width:.8;fill:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .specs{grid-template-columns:repeat(3,1fr)}
+  .page{grid-template-columns:1fr;gap:20px}
+  nav.toc{position:static}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:2px 14px;border-left:0}
+  nav.toc li a{padding:4px 0;border-left:0}
+  .steps>li{grid-template-columns:36px 1fr}
+  .steps .aside{grid-column:2;border-left:0;padding-left:0;border-top:1px dashed var(--rule);padding-top:8px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head><body>
+<aside aria-label="Source snapshot" style="background:#152b42;color:#fff;padding:16px 24px;font:14px/1.55 system-ui,sans-serif;border-bottom:3px solid #f2a93b">
+<strong>Luxobench · Claude build · September 11, 2026 snapshot</strong><br>
+The original illustrated guide follows below. Its prices, stock counts and delivery dates are historical estimates.
+The preview is a scripted Blender render; physical hardware has not been validated in this source.
+<a href="https://luxobench.com" style="color:#cce5ff;margin-left:10px">Back to Luxobench →</a>
+</aside>
+
+<header class="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Assembly manual · rev A · September 2026</div>
+        <h1>Luma</h1>
+        <div class="lede">
+          <p>A desk lamp that notices you. A Raspberry Pi in the head watches through a camera, turns to follow you on a two-axis gimbal, shows what it is feeling on a 2-inch screen, and lights your desk with two LED rings. It greets you, gets curious, sulks when you leave and nods off after a while.</p>
+          <p>Built from mail-order parts with a drill and a soldering iron. No 3D printing, no custom circuit board.</p>
+        </div>
+      </div>
+      <div class="face" aria-label="Luma's face: two white oval eyes and a smile on a black screen">
+        <svg viewBox="0 0 320 240" role="img">
+          <rect x="112" y="46" width="30" height="76" rx="15" fill="#fff"/>
+          <rect x="178" y="46" width="30" height="76" rx="15" fill="#fff"/>
+          <path d="M132 176 A28 20 0 0 0 188 176" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="glow"></div>
+      </div>
+    </div>
+    <div class="specs">
+      <div><div class="k">Parts</div><div class="v">$232</div><div class="s">+ shipping and tax</div></div>
+      <div><div class="k">Arrives</div><div class="v">Sep 16</div><div class="s">Amazon Prime + PiShop</div></div>
+      <div><div class="k">Build</div><div class="v">≈3 h</div><div class="s">+ 20 min software</div></div>
+      <div><div class="k">Height</div><div class="v">33–46 cm</div><div class="s">telescoping post</div></div>
+      <div><div class="k">Base</div><div class="v">Ø149 mm</div><div class="s">1.2 kg cast iron</div></div>
+      <div><div class="k">Head</div><div class="v">150×80×46</div><div class="s">mm, black ABS</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <nav class="toc" aria-label="Chapters">
+    <div class="eyebrow">Chapters</div>
+    <ol>
+      <li><a href="#overview"><span>00</span>What you are building</a></li>
+      <li><a href="#parts"><span>01</span>Parts and carts</a></li>
+      <li><a href="#tools"><span>02</span>Tools</a></li>
+      <li><a href="#software"><span>03</span>Software first</a></li>
+      <li><a href="#gimbal"><span>04</span>Gimbal on the stand</a></li>
+      <li><a href="#drill"><span>05</span>Drilling the head</a></li>
+      <li><a href="#wiring"><span>06</span>Electronics and wiring</a></li>
+      <li><a href="#power"><span>07</span>First power-up</a></li>
+      <li><a href="#tune"><span>08</span>Tuning and troubleshooting</a></li>
+      <li><a href="#design"><span>09</span>Why it looks like this</a></li>
+      <li><a href="#code"><span>10</span>The software</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="ch" id="overview">
+      <div class="ch-head"><div class="ch-num">00</div><div><h2>What you are building</h2><div class="ch-meta">Architecture in one picture</div></div></div>
+      <figure>
+        <svg viewBox="0 0 640 470" width="640" height="470" role="img" aria-label="Side elevation of the lamp: cast-iron base, telescoping post, aluminium pan-tilt gimbal, and the head box hanging from the tilt bracket">
+          <!-- base -->
+          <rect x="150" y="428" width="230" height="20" rx="4" class="dark"/>
+          <rect x="140" y="446" width="250" height="8" rx="3" class="dark"/>
+          <!-- post -->
+          <rect x="258" y="205" width="14" height="224" class="metal"/>
+          <rect x="255" y="290" width="20" height="140" class="metal"/>
+          <!-- adapter + foot plate -->
+          <rect x="259" y="192" width="12" height="14" class="metal"/>
+          <rect x="242" y="184" width="46" height="9" class="metal"/>
+          <!-- pan servo bracket -->
+          <rect x="248" y="142" width="34" height="42" class="metal"/>
+          <rect x="253" y="146" width="24" height="34" class="dark"/>
+          <!-- U bracket -->
+          <rect x="236" y="98" width="58" height="8" class="metal"/>
+          <rect x="236" y="98" width="8" height="46" class="metal"/>
+          <rect x="286" y="98" width="8" height="46" class="metal"/>
+          <!-- tilt servo horizontal -->
+          <rect x="246" y="106" width="38" height="20" class="dark"/>
+          <circle cx="294" cy="116" r="6" class="metal"/>
+          <!-- head box hanging in front (to the right) -->
+          <rect x="300" y="76" width="46" height="80" rx="3" class="dark"/>
+          <rect x="342" y="80" width="6" height="72" rx="1" fill="#111"/>
+          <!-- display + camera on the front face (edge view) -->
+          <rect x="346" y="100" width="3" height="31" fill="#fff"/>
+          <circle cx="347.5" cy="87" r="3" fill="#fff"/>
+          <!-- rings under the head -->
+          <rect x="304" y="156" width="38" height="4" rx="2" fill="#F2A93B"/>
+          <path d="M306 162 L292 220 M340 162 L354 220" stroke="#F2A93B" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+          <!-- tilt axis mark -->
+          <line x1="288" y1="116" x2="300" y2="116" class="dimline"/>
+          <circle cx="294" cy="116" r="2" fill="var(--accent-ink)"/>
+          <!-- dimensions -->
+          <line x1="120" y1="76" x2="120" y2="454" class="dimline"/>
+          <line x1="116" y1="76" x2="124" y2="76" class="dimline"/><line x1="116" y1="454" x2="124" y2="454" class="dimline"/>
+          <text x="60" y="270" class="dim">330–460 mm</text>
+          <line x1="150" y1="466" x2="380" y2="466" class="dimline"/>
+          <text x="232" y="463" class="dim">Ø 149 mm</text>
+          <line x1="300" y1="60" x2="346" y2="60" class="dimline"/>
+          <text x="306" y="56" class="dim">46</text>
+          <line x1="362" y1="76" x2="362" y2="156" class="dimline"/>
+          <text x="366" y="120" class="dim">80</text>
+          <!-- labels -->
+          <text x="400" y="90" class="lbl">Head — Hammond 1591D</text>
+          <text x="400" y="106">Pi 3 A+, PCA9685, WAGO buses inside</text>
+          <text x="400" y="120">OV5647 camera above a 2" IPS face</text>
+          <text x="400" y="134">2 × 16 WS2812B rings underneath</text>
+          <text x="400" y="176" class="lbl">Tilt axis</text>
+          <text x="400" y="190">MG996R + bearing, 45° up / 25° down</text>
+          <text x="400" y="222" class="lbl">Pan axis</text>
+          <text x="400" y="236">MG996R, ±80°; foot plate on 1/4"-20</text>
+          <text x="400" y="268" class="lbl">Post</text>
+          <text x="400" y="282">Gator mic stand, 241–368 mm</text>
+          <text x="400" y="296">5 V cord runs down it</text>
+          <text x="400" y="424" class="lbl">Base</text>
+          <text x="400" y="438">cast iron, rubber feet, no electronics</text>
+        </svg>
+        <figcaption>Side elevation, front to the right. The camera moves with the head, so the tracking loop simply keeps your face centred in its view. Only the power cord and two servo leads cross the moving joints.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>The concept render shows a four-axis balanced arm. This build keeps its proportions (a 150 mm-wide black head with the camera dot above the screen and the light underneath, a Ø 149 mm base) and simplifies the arm to a rigid post with a two-axis head. Pan and nod carry the whole demo: following you, glancing, nodding, cocking its head. The springs, linkages and printed parts that make balanced arms fragile are gone.</p>
+      </div>
+    </section>
+
+    <section class="ch" id="parts">
+      <div class="ch-head"><div class="ch-num">01</div><div><h2>Parts and carts</h2><div class="ch-meta">Prices read on 11 Sep 2026, delivering to the SF Bay Area. Tick items off as they arrive.</div></div></div>
+      <div class="actions">
+        <a class="cta" href="https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B081NBBRWS&amp;Quantity.1=1&amp;ASIN.2=B07MFK266B&amp;Quantity.2=1&amp;ASIN.3=B07PQ12TXS&amp;Quantity.3=1&amp;ASIN.4=B01D1D0CX2&amp;Quantity.4=1&amp;ASIN.5=B08PCP6RY7&amp;Quantity.5=1&amp;ASIN.6=B0195V3YMA&amp;Quantity.6=1&amp;ASIN.7=B08VC446S3&amp;Quantity.7=1&amp;ASIN.8=B095CG8F9M&amp;Quantity.8=1&amp;ASIN.9=B078NMHM8Q&amp;Quantity.9=1&amp;ASIN.10=B0G4KLQKR9&amp;Quantity.10=1&amp;ASIN.11=B0BV65FG84&amp;Quantity.11=1&amp;ASIN.12=B0CJ5QF4Z2&amp;Quantity.12=1&amp;ASIN.13=B01EV70C78&amp;Quantity.13=1&amp;ASIN.14=B075L5VF6F&amp;Quantity.14=1&amp;ASIN.15=B0FG2DQYY7&amp;Quantity.15=1&amp;ASIN.16=B012V1HEP4&amp;Quantity.16=1" target="_blank" rel="noopener">Add all 16 Amazon items to my cart →</a>
+        <a class="cta secondary" href="https://www.pishop.us/product/raspberry-pi-3-model-a-plus-512mb-ram/" target="_blank" rel="noopener">PiShop: Raspberry Pi 3 A+ →</a>
+        <span class="hint">Sign in to Amazon first; the link fills your cart and you press Proceed to checkout.</span>
+      </div>
+      <h3>Amazon.com — $186.91, everything by Sep 16</h3>
+      <div class="tbl">
+        <table class="bom" id="bom-amazon">
+          <thead><tr><th></th><th>Part</th><th>Role</th><th>ASIN</th><th class="num">Price</th><th>Arrives</th></tr></thead>
+          <tbody>
+            <tr data-k="a1"><td><input type="checkbox" aria-label="Received: Waveshare 2 inch LCD"></td><td class="name">Waveshare 2" LCD module, 320×240 IPS, ST7789, SPI, cable included</td><td>Face</td><td class="mono"><a href="https://www.amazon.com/dp/B081NBBRWS">B081NBBRWS</a></td><td class="num">$18.99</td><td>Sep 13</td></tr>
+            <tr data-k="a2"><td><input type="checkbox" aria-label="Received: MG996R servos"></td><td class="name">Deegoo-FPV MG996R metal-gear servos, 4-pack (2 used, 2 spare)</td><td>Pan + tilt</td><td class="mono"><a href="https://www.amazon.com/dp/B07MFK266B">B07MFK266B</a></td><td class="num">$17.29</td><td>Sep 12</td></tr>
+            <tr data-k="a3"><td><input type="checkbox" aria-label="Received: pan tilt brackets"></td><td class="name">elechawk aluminium pan/tilt bracket set with bearings, 2 sets</td><td>Gimbal + foot plate</td><td class="mono"><a href="https://www.amazon.com/dp/B07PQ12TXS">B07PQ12TXS</a></td><td class="num">$13.99</td><td>Sep 12</td></tr>
+            <tr data-k="a4"><td><input type="checkbox" aria-label="Received: PCA9685"></td><td class="name">HiLetgo PCA9685 16-channel I2C servo driver</td><td>Servo PWM + power rail</td><td class="mono"><a href="https://www.amazon.com/dp/B01D1D0CX2">B01D1D0CX2</a></td><td class="num">$8.99</td><td>Sep 14</td></tr>
+            <tr data-k="a5"><td><input type="checkbox" aria-label="Received: LED rings"></td><td class="name">16-LED WS2812B rings, 2-pack, JST leads</td><td>Underlight (32 LEDs)</td><td class="mono"><a href="https://www.amazon.com/dp/B08PCP6RY7">B08PCP6RY7</a></td><td class="num">$12.99</td><td>Sep 13</td></tr>
+            <tr data-k="a6"><td><input type="checkbox" aria-label="Received: Hammond box"></td><td class="name">Hammond 1591DSBK ABS box, 150×80×46 mm, black <span class="pill">3 left — order first</span></td><td>Head</td><td class="mono"><a href="https://www.amazon.com/dp/B0195V3YMA">B0195V3YMA</a></td><td class="num">$10.04</td><td>Sep 14</td></tr>
+            <tr data-k="a7"><td><input type="checkbox" aria-label="Received: mic stand"></td><td class="name">Gator GFW-MIC-0501 desktop mic stand, Ø149 mm cast-iron base, 241–368 mm post</td><td>Base + arm</td><td class="mono"><a href="https://www.amazon.com/dp/B08VC446S3">B08VC446S3</a></td><td class="num">$15.99</td><td>Sep 14</td></tr>
+            <tr data-k="a8"><td><input type="checkbox" aria-label="Received: thread adapters"></td><td class="name">Frienda 5/8"-27 → 1/4"-20 adapters, 4-pack</td><td>Stand → gimbal</td><td class="mono"><a href="https://www.amazon.com/dp/B095CG8F9M">B095CG8F9M</a></td><td class="num">$6.99</td><td>Sep 12</td></tr>
+            <tr data-k="a9"><td><input type="checkbox" aria-label="Received: lock nuts"></td><td class="name">1/4"-20 stainless nylon-insert lock nuts, 50</td><td>Gimbal foot</td><td class="mono"><a href="https://www.amazon.com/dp/B078NMHM8Q">B078NMHM8Q</a></td><td class="num">$6.26</td><td>Sep 12</td></tr>
+            <tr data-k="a10"><td><input type="checkbox" aria-label="Received: power supply"></td><td class="name">BTF-LIGHTING 5 V 8 A power supply, ETL listed, 5.5×2.1 mm plug</td><td>The one supply</td><td class="mono"><a href="https://www.amazon.com/dp/B0G4KLQKR9">B0G4KLQKR9</a></td><td class="num">$25.99</td><td>Sep 13</td></tr>
+            <tr data-k="a11"><td><input type="checkbox" aria-label="Received: barrel jack adapters"></td><td class="name">5.5×2.1 mm DC jack → screw-terminal adapters, 20-pack</td><td>Power inlet</td><td class="mono"><a href="https://www.amazon.com/dp/B0BV65FG84">B0BV65FG84</a></td><td class="num">$6.99</td><td>Sep 12</td></tr>
+            <tr data-k="a12"><td><input type="checkbox" aria-label="Received: WAGO lever nuts"></td><td class="name">WAGO 221 lever nuts, 12-piece assortment</td><td>+5 V and GND buses</td><td class="mono"><a href="https://www.amazon.com/dp/B0CJ5QF4Z2">B0CJ5QF4Z2</a></td><td class="num">$12.45</td><td>Sep 12</td></tr>
+            <tr data-k="a13"><td><input type="checkbox" aria-label="Received: jumper wires"></td><td class="name">ELEGOO Dupont jumper wires, 120 (M-M, M-F, F-F)</td><td>Signal wiring</td><td class="mono"><a href="https://www.amazon.com/dp/B01EV70C78">B01EV70C78</a></td><td class="num">$6.98</td><td>Sep 16</td></tr>
+            <tr data-k="a14"><td><input type="checkbox" aria-label="Received: 22 AWG wire"></td><td class="name">TUOFENG 22 AWG silicone wire, red + black, 20 ft</td><td>Power wiring</td><td class="mono"><a href="https://www.amazon.com/dp/B075L5VF6F">B075L5VF6F</a></td><td class="num">$5.99</td><td>Sep 12</td></tr>
+            <tr data-k="a15"><td><input type="checkbox" aria-label="Received: screw assortment"></td><td class="name">M2 / M2.5 / M3 / M4 / M5 pan-head screw + nut assortment, 812 pcs</td><td>All fasteners</td><td class="mono"><a href="https://www.amazon.com/dp/B0FG2DQYY7">B0FG2DQYY7</a></td><td class="num">$9.99</td><td>Sep 12</td></tr>
+            <tr data-k="a16"><td><input type="checkbox" aria-label="Received: camera"></td><td class="name">Arducam 5 MP OV5647 camera for Pi 3/4/5, 15-pin cable included</td><td>Camera</td><td class="mono"><a href="https://www.amazon.com/dp/B012V1HEP4">B012V1HEP4</a></td><td class="num">$6.99</td><td>Sep 12</td></tr>
+            <tr class="total"><td></td><td colspan="3">Amazon subtotal (16 items)</td><td class="num">$186.91</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>PiShop.us — $44.95 + USPS shipping</h3>
+      <div class="tbl">
+        <table class="bom" id="bom-pishop">
+          <thead><tr><th></th><th>Part</th><th>Role</th><th>Link</th><th class="num">Price</th><th>Stock</th></tr></thead>
+          <tbody>
+            <tr data-k="p1"><td><input type="checkbox" aria-label="Received: Raspberry Pi 3 A+"></td><td class="name">Raspberry Pi 3 Model A+ — 512 MB, 1.4 GHz quad-core, Wi-Fi, 40-pin header, 15-pin CSI</td><td>Compute (in the head)</td><td class="mono"><a href="https://www.pishop.us/product/raspberry-pi-3-model-a-plus-512mb-ram/">SC0130</a></td><td class="num">$25.00</td><td><span class="pill ok">In stock</span></td></tr>
+            <tr data-k="p2"><td><input type="checkbox" aria-label="Received: microSD card"></td><td class="name">SanDisk 32 GB microSD with Raspberry Pi OS preloaded (you will re-image it)</td><td>Storage</td><td class="mono"><a href="https://www.pishop.us/product/class-10-microsd-card-with-raspberry-pi-os-bookworm-32gb/">microSD 32</a></td><td class="num">$19.95</td><td><span class="pill ok">In stock</span></td></tr>
+            <tr class="total"><td></td><td colspan="3">PiShop subtotal</td><td class="num">$44.95</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Why two shops.</b> Raspberry Pi boards on Amazon are marked up 50–300 % this month (Zero 2 W kits $82–120, Pi 4 2 GB $81 with a 10-day wait) and the Zero 2 W is sold out at MSRP everywhere. PiShop, an official reseller, has the 3 A+ at list price. It is the same software stack as a Zero 2 W, 40 % faster, and it takes the standard 15-pin camera cable.</div>
+      <div class="grid2">
+        <div>
+          <h3>Optional upgrades</h3>
+          <dl class="kv">
+            <dt>Camera Module 3</dt><dd>PiShop $29.25 — autofocus, much better low light. Drop-in.</dd>
+            <dt>Heat-shrink kit</dt><dd>Amazon B01MFA3OFA $7.99 — tidier LED splices than tape.</dd>
+            <dt>Inline barrel switch</dt><dd>~$8 — a real on/off without unplugging.</dd>
+            <dt>Spiral cable wrap</dt><dd>~$7 — dresses the cord down the post.</dd>
+            <dt>Pi 4 Model B 2 GB</dt><dd>PiShop $55 — fallback if the 3 A+ sells out; fits the same box.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Power budget, 5 V rail</h3>
+          <div class="tbl"><table>
+            <thead><tr><th>Load</th><th class="num">Typical</th><th class="num">Worst</th></tr></thead>
+            <tbody>
+              <tr><td>Pi 3 A+ + camera + display</td><td class="num">0.6 A</td><td class="num">1.0 A</td></tr>
+              <tr><td>2 × MG996R moving</td><td class="num">0.6 A</td><td class="num">2 × 2.5 A stall</td></tr>
+              <tr><td>32 × WS2812B at the 50 % software cap</td><td class="num">0.5 A</td><td class="num">1.0 A</td></tr>
+              <tr class="total"><td>Total</td><td class="num">≈1.7 A</td><td class="num">≈7 A momentary</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="tools">
+      <div class="ch-head"><div class="ch-num">02</div><div><h2>Tools</h2><div class="ch-meta">What you need on the bench</div></div></div>
+      <div class="prose">
+        <ul>
+          <li>Soldering iron and solder — only for the PCA9685 header pins if they arrive loose, and optionally to join the LED rings.</li>
+          <li>Drill with 2.5, 3, 5, 6.5, 8 and 12 mm bits (or the nearest imperial: 3/32", 1/8", 3/16", 1/4", 5/16", 1/2").</li>
+          <li>Hobby knife, needle file or sandpaper, ruler, fine marker.</li>
+          <li>Small Phillips screwdrivers (#0 and #1), a 5.5 mm or adjustable wrench for the 1/4"-20 nut.</li>
+          <li>Hot-glue gun or double-sided foam tape, a few zip ties, electrical tape.</li>
+          <li>A laptop with an SD-card reader and Wi-Fi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ch" id="software">
+      <div class="ch-head"><div class="ch-num">03</div><div><h2>Software first</h2><div class="ch-meta">20 minutes, mostly waiting — do it while the glue gun warms up</div></div></div>
+      <ol class="steps">
+        <li><div><span class="t">Write the SD card.</span> Install <b>Raspberry Pi Imager</b>. Device <i>Raspberry Pi 3</i>, OS <i>Raspberry Pi OS (other)</i> → <b>Raspberry Pi OS (Legacy, 64-bit) Lite</b>. In <i>OS customisation</i> set hostname <code>luma</code>, a username and password, your Wi-Fi name, password and country, and enable SSH. Write.</div><div class="aside"><b>Why Legacy (Bookworm)?</b> The newer Trixie release still has Wi-Fi first-boot bugs on small Pis and dropped a GPIO library this project can fall back on.</div></li>
+        <li><div><span class="t">First boot.</span> Card into the Pi 3 A+, power it from any 2 A micro-USB phone charger for now, wait two minutes, then from your laptop:<pre><code>ssh &lt;user&gt;@luma.local</code></pre></div><div class="aside">If <code>luma.local</code> does not resolve, find the Pi's IP in your router's client list.</div></li>
+        <li><div><span class="t">Install Luma.</span> Copy the <code>software/</code> folder to the Pi and run the installer, then reboot:<pre><code># laptop, from the project folder
+scp -r software &lt;user&gt;@luma.local:~/luma
+# on the Pi
+cd ~/luma &amp;&amp; sudo bash scripts/install.sh &amp;&amp; sudo reboot</code></pre></div><div class="aside">The installer enables SPI, I2C and the camera, turns off onboard audio (the LED data line needs that hardware), installs OpenCV and picamera2 from apt, the drivers into a virtual environment, and a systemd service that starts the lamp at boot.</div></li>
+      </ol>
+      <p class="prose">Unplug the Pi and leave it aside; the hardware comes next.</p>
+    </section>
+
+    <section class="ch" id="gimbal">
+      <div class="ch-head"><div class="ch-num">04</div><div><h2>Gimbal on the stand</h2><div class="ch-meta">35 minutes · one drilled hole</div></div></div>
+      <div class="note"><b>Centre the servos first.</b> Plug both MG996R servos into PCA9685 channels 0 and 1, wire the PCA9685 as in chapter 06 (I2C to the Pi, V+ from the brick), power up and run <code>sudo ~/luma/.venv/bin/python -m luma calibrate --config ~/luma/config.toml</code>, then press <kbd>q</kbd>. Both servos park at 90°. Unplug. Do not turn the shafts by hand from now on.</div>
+      <ol class="steps">
+        <li><div><span class="t">Foot plate.</span> Take a spare multi-function bracket from the second set. Drill a <b>6.5 mm</b> hole in the centre of its flat face. Screw a Frienda adapter onto the mic stand's 5/8"-27 stud. Drop the bracket over the adapter's 1/4"-20 stud, flat face down, channel opening up, and tighten a 1/4"-20 lock nut on top.</div><div class="aside"><b>Uses</b> bracket ×1, adapter ×1, lock nut ×1<span class="mono">drill 6.5 mm</span>The nut sits in an empty channel, so nothing collides with a servo body.</div></li>
+        <li><div><span class="t">Pan servo.</span> Fit a servo into a second multi-function bracket with the output shaft pointing <b>up</b> and screw its flange down with the kit's M3 screws. Bolt this bracket onto the foot plate, channel to channel, through the matching hole grid with 4 × M3 × 8 and nuts.</div><div class="aside"><b>Uses</b> bracket ×1, servo ×1, M3×8 ×4 + nuts</div></li>
+        <li><div><span class="t">Pan joint.</span> Press a round 25-tooth disc horn onto the pan servo's shaft and lock it with the centre screw.</div><div class="aside"><b>Uses</b> disc horn ×1</div></li>
+        <li><div><span class="t">Tilt servo.</span> Fit the second servo into a third multi-function bracket with its shaft pointing <b>sideways</b>, and bolt that bracket's bottom onto the pan disc horn (4 × M3 × 6) so it turns with the pan servo. Fit the second disc horn on the tilt shaft and the kit's flanged bearing on the opposite side. Hang the <b>long U-bracket</b> over it: one arm on the disc horn, the other on the bearing, so the U's flat base stands vertical about 30 mm in front of the tilt axis. Swing it by hand: 45° up and 25° down free, base vertical when the servo is at its 90° centre.</div><div class="aside"><b>Uses</b> bracket ×1, servo ×1, disc horn ×1, bearing ×1, long U ×1, M3×6 ×4<br>The head bolts to the U's base.</div></li>
+        <li><div><span class="t">Leads.</span> Route both servo leads down through the U toward where the back of the head will be. Leave the post at its shortest for now.</div><div class="aside">Servo leads are 30 cm; they reach the PCA9685 inside the head with slack for tilting.</div></li>
+      </ol>
+    </section>
+
+    <section class="ch" id="drill">
+      <div class="ch-head"><div class="ch-num">05</div><div><h2>Drilling the head</h2><div class="ch-meta">40 minutes · the box's removable lid becomes the face</div></div></div>
+      <div class="prose"><p>Orient the Hammond 1591DSBK with the lid as the <b>front</b> face (150 × 80 mm). The body's back wall carries the Pi, the servo driver and the tilt bracket. Mark everything with a ruler first; start each hole with a 2.5 mm pilot; deburr with the file.</p></div>
+      <figure>
+        <svg viewBox="0 0 700 250" width="700" height="250" role="img" aria-label="Drilling templates for the lid (front) and the back wall, drawn at 2 pixels per millimetre">
+          <!-- LID -->
+          <text x="10" y="16" class="lbl">Lid — front face (outside view), 150 × 80</text>
+          <rect x="10" y="26" width="300" height="160" rx="6" class="dark"/>
+          <!-- window 41x31, center x=75mm -> 150px, top 24mm -> 48px -->
+          <rect x="119" y="74" width="82" height="62" fill="#0B0D10" stroke="var(--accent)" stroke-width="1.5"/>
+          <rect x="128" y="86" width="14" height="36" rx="7" fill="#fff"/>
+          <rect x="178" y="86" width="14" height="36" rx="7" fill="#fff"/>
+          <!-- camera hole 8mm at (75,11) -> (160, 48) -->
+          <circle cx="160" cy="48" r="8" class="hole"/>
+          <!-- corner pilot holes -->
+          <circle cx="122" cy="77" r="3" class="hole"/><circle cx="198" cy="77" r="3" class="hole"/>
+          <circle cx="122" cy="133" r="3" class="hole"/><circle cx="198" cy="133" r="3" class="hole"/>
+          <!-- dims -->
+          <line x1="119" y1="196" x2="201" y2="196" class="dimline"/><text x="146" y="208" class="dim">41 mm</text>
+          <line x1="212" y1="74" x2="212" y2="136" class="dimline"/><text x="216" y="108" class="dim">31</text>
+          <line x1="104" y1="26" x2="104" y2="74" class="dimline"/><text x="66" y="54" class="dim">24 mm</text>
+          <line x1="176" y1="26" x2="176" y2="48" class="dimline"/><text x="180" y="42" class="dim">11 mm · Ø8 camera</text>
+          <text x="10" y="228" class="dim">Window: drill 3 mm at the four corners, score the lines 6–8 times, snap, file. Aim 0.5 mm larger than the panel's 40.8 × 30.6 mm active area.</text>
+          <!-- BACK WALL -->
+          <text x="380" y="16" class="lbl">Back wall (outside view), 150 × 80</text>
+          <rect x="380" y="26" width="300" height="160" rx="6" class="dark"/>
+          <!-- Pi footprint 56x65 at x 6-62, y 7-72 -> px: x 392-504, y 40-170 -->
+          <rect x="392" y="40" width="112" height="130" rx="4" fill="none" stroke="#3F7BB6" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="398" y="60" style="fill:#7FB0E0">Pi 3 A+</text>
+          <text x="398" y="74" class="dim" style="fill:#7FB0E0">long edge vertical</text>
+          <text x="398" y="86" class="dim" style="fill:#7FB0E0">header toward centre</text>
+          <circle cx="400" cy="48" r="2.5" class="hole"/><circle cx="496" cy="48" r="2.5" class="hole"/>
+          <circle cx="400" cy="162" r="2.5" class="hole"/><circle cx="496" cy="162" r="2.5" class="hole"/>
+          <!-- bracket plate centred x=75 (530px), tilt axis y=40mm (106px) -->
+          <rect x="500" y="88" width="60" height="50" rx="3" fill="none" stroke="#B9C1CB" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="506" y="82" style="fill:#B9C1CB">U-bracket base</text>
+          <circle cx="512" cy="100" r="3" class="hole"/><circle cx="548" cy="100" r="3" class="hole"/>
+          <circle cx="512" cy="132" r="3" class="hole"/><circle cx="548" cy="132" r="3" class="hole"/>
+          <line x1="494" y1="126" x2="566" y2="126" class="dimline"/><text x="504" y="150" class="dim">tilt axis, 30 mm up</text>
+          <!-- PCA9685 25x62 at x 100-125 -> 580-630, y 8-70 -> 42-166 -->
+          <rect x="580" y="42" width="50" height="124" rx="3" fill="none" stroke="#3F7BB6" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="585" y="60" style="fill:#7FB0E0">PCA9685</text>
+          <circle cx="588" cy="50" r="2.5" class="hole"/><circle cx="622" cy="158" r="2.5" class="hole"/>
+          <!-- servo lead hole 10mm at (75,72) -> (530, 170) -->
+          <circle cx="530" cy="170" r="10" class="hole"/><text x="486" y="196" class="dim">Ø10 servo leads</text>
+          <!-- power jack 12mm at (138,68) -> (656,162) -->
+          <circle cx="656" cy="162" r="12" class="hole"/><text x="612" y="210" class="dim">Ø12 power jack</text>
+          <text x="380" y="228" class="dim">Also: 2 × Ø5 in the bottom face for ring leads (x 45 and 105), 4 × Ø5 bottom vents, 6 × Ø5 top vents.</text>
+        </svg>
+        <figcaption>Drilling templates, 2 px per mm. Left: the lid. Right: the back wall — hold the actual tilt bracket and the Pi against the wall to mark their holes; the dashed outlines show where they go.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div><span class="t">Lid: screen window.</span> 41 × 31 mm, centred left/right, top edge 24 mm below the lid's top. Drill 3 mm at the four inside corners, score the four lines repeatedly with the hobby knife, snap the piece out, file the edges flush. A ring of black electrical tape around the opening hides any raggedness — black on black disappears.</div><div class="aside"><span class="mono">drill 3 mm ×4</span>If you would rather not cut a window: mount the display <em>outside</em> the lid on M2.5 standoffs and pass its cable through a 10 mm slot.</div></li>
+        <li><div><span class="t">Lid: camera hole.</span> 8 mm, centred, 11 mm below the top edge.</div><div class="aside"><span class="mono">drill 8 mm</span></div></li>
+        <li><div><span class="t">Lid: display screws.</span> Hold the module behind the window and mark its four mounting holes; drill 2.5 mm. (Or plan to hot-glue the corners and skip this.)</div><div class="aside"><span class="mono">drill 2.5 mm ×4</span></div></li>
+        <li><div><span class="t">Back wall: tilt bracket.</span> Hold the tilting U-bracket's flat base against the outside of the back wall, centred, so the tilt axis is <b>30 mm above the bottom edge</b> (arms pointing backward). Mark its four holes; drill 3 mm.</div><div class="aside"><span class="mono">drill 3 mm ×4</span>Mounting the axis low keeps the head's lower back edge clear of the pan bracket when it tilts down; the software limits tilt-down to 25° for the same reason.</div></li>
+        <li><div><span class="t">Back wall: Pi and PCA9685.</span> Pi in the left part, long edge vertical, header toward the middle, microSD down (about x 6–62, y 7–72 mm). PCA9685 in the right part, board vertical (about x 100–125). Mark and drill 2.5 mm for their mounting holes (Pi: 4, PCA9685: 2).</div><div class="aside"><span class="mono">drill 2.5 mm ×6</span>Keep 3 mm between the Pi's edge and the bracket screws.</div></li>
+        <li><div><span class="t">Back wall: cable holes.</span> 10 mm at bottom-centre for the servo leads; 12 mm in the bottom-right corner for the power jack (centre 12 mm from the right edge and 12 mm up).</div><div class="aside"><span class="mono">drill 10 mm, 12 mm</span></div></li>
+        <li><div><span class="t">Bottom and top: leads and vents.</span> Bottom face: two 5 mm holes for the ring leads at x = 45 and 105 mm, plus four 5 mm vents. Top face: six 5 mm vents in a row.</div><div class="aside"><span class="mono">drill 5 mm ×12</span>The Pi dissipates 2–3 W at full tilt; the vents keep it under 70 °C.</div></li>
+      </ol>
+    </section>
+
+    <section class="ch" id="wiring">
+      <div class="ch-head"><div class="ch-num">06</div><div><h2>Electronics and wiring</h2><div class="ch-meta">45 minutes · everything lives inside the head</div></div></div>
+      <figure>
+        <svg viewBox="-60 0 820 490" width="820" height="490" role="img" aria-label="Wiring map: 5 V brick to a barrel jack, WAGO buses feeding the Pi, PCA9685 and LED ring; Pi header pins to the display, PCA9685 and ring data">
+          <!-- Pi header -->
+          <rect x="250" y="30" width="80" height="270" rx="4" class="part"/>
+          <text x="256" y="22" class="lbl">Pi 3 A+ header</text>
+          <text x="256" y="46" class="dim">odd (inner)   even (outer)</text>
+          <text x="238" y="64" class="dim">1</text><circle cx="270" cy="60" r="3.5" fill="#F2A93B"/><circle cx="310" cy="60" r="3.5" fill="#D3452B"/><text x="336" y="64" class="dim">2  +5 V</text>
+          <text x="238" y="76" class="dim">3</text><circle cx="270" cy="72" r="3.5" fill="#8A5A0B"/><circle cx="310" cy="72" r="3.5" fill="#D3452B"/><text x="336" y="76" class="dim">4  +5 V</text>
+          <text x="238" y="88" class="dim">5</text><circle cx="270" cy="84" r="3.5" fill="#8A5A0B"/><circle cx="310" cy="84" r="3.5" fill="#3A424C"/><text x="336" y="88" class="dim">6  GND</text>
+          <circle cx="270" cy="96" r="3.5" fill="var(--rule)"/><circle cx="310" cy="96" r="3.5" fill="var(--rule)"/>
+          <text x="238" y="112" class="dim">9</text><circle cx="270" cy="108" r="3.5" fill="#3A424C"/><circle cx="310" cy="108" r="3.5" fill="var(--rule)"/>
+          <circle cx="270" cy="120" r="3.5" fill="var(--rule)"/><circle cx="310" cy="120" r="3.5" fill="#3F7BB6"/><text x="336" y="124" class="dim">12  GPIO18 → ring DIN</text>
+          <text x="238" y="136" class="dim">13</text><circle cx="270" cy="132" r="3.5" fill="#3F7BB6"/><circle cx="310" cy="132" r="3.5" fill="#3A424C"/><text x="336" y="136" class="dim">14  GND</text>
+          <circle cx="270" cy="144" r="3.5" fill="var(--rule)"/><circle cx="310" cy="144" r="3.5" fill="var(--rule)"/>
+          <circle cx="270" cy="156" r="3.5" fill="var(--rule)"/><circle cx="310" cy="156" r="3.5" fill="#3F7BB6"/><text x="336" y="160" class="dim">18  GPIO24 → BL</text>
+          <text x="238" y="172" class="dim">19</text><circle cx="270" cy="168" r="3.5" fill="#3F7BB6"/><circle cx="310" cy="168" r="3.5" fill="var(--rule)"/>
+          <circle cx="270" cy="180" r="3.5" fill="var(--rule)"/><circle cx="310" cy="180" r="3.5" fill="#3F7BB6"/><text x="336" y="184" class="dim">22  GPIO25 → DC</text>
+          <text x="238" y="196" class="dim">23</text><circle cx="270" cy="192" r="3.5" fill="#3F7BB6"/><circle cx="310" cy="192" r="3.5" fill="#3F7BB6"/><text x="336" y="196" class="dim">24  GPIO8 → CS</text>
+          <g fill="var(--rule)">
+            <circle cx="270" cy="204" r="3.5"/><circle cx="310" cy="204" r="3.5"/><circle cx="270" cy="216" r="3.5"/><circle cx="310" cy="216" r="3.5"/>
+            <circle cx="270" cy="228" r="3.5"/><circle cx="310" cy="228" r="3.5"/><circle cx="270" cy="240" r="3.5"/><circle cx="310" cy="240" r="3.5"/>
+            <circle cx="270" cy="252" r="3.5"/><circle cx="310" cy="252" r="3.5"/><circle cx="270" cy="264" r="3.5"/><circle cx="310" cy="264" r="3.5"/>
+            <circle cx="270" cy="276" r="3.5"/><circle cx="310" cy="276" r="3.5"/><circle cx="270" cy="288" r="3.5"/><circle cx="310" cy="288" r="3.5"/>
+          </g>
+          <!-- inner-pin labels (left) -->
+          <text x="130" y="64" class="dim" text-anchor="end">3V3 → display VCC, PCA VCC</text>
+          <text x="130" y="76" class="dim" text-anchor="end">GPIO2 SDA → PCA SDA</text>
+          <text x="130" y="88" class="dim" text-anchor="end">GPIO3 SCL → PCA SCL</text>
+          <text x="130" y="112" class="dim" text-anchor="end">GND → display GND, PCA GND</text>
+          <text x="130" y="136" class="dim" text-anchor="end">GPIO27 → display RST</text>
+          <text x="130" y="172" class="dim" text-anchor="end">GPIO10 MOSI → display DIN</text>
+          <text x="130" y="196" class="dim" text-anchor="end">GPIO11 SCLK → display CLK</text>
+          <line x1="134" y1="60" x2="266" y2="60" class="wire-s" stroke-dasharray="2 3"/>
+          <line x1="134" y1="72" x2="266" y2="72" class="wire-s" stroke-dasharray="2 3"/>
+          <line x1="134" y1="84" x2="266" y2="84" class="wire-s" stroke-dasharray="2 3"/>
+          <line x1="134" y1="108" x2="266" y2="108" class="wire-g" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="134" y1="132" x2="266" y2="132" class="wire-d" stroke-dasharray="2 3"/>
+          <line x1="134" y1="168" x2="266" y2="168" class="wire-d" stroke-dasharray="2 3"/>
+          <line x1="134" y1="192" x2="266" y2="192" class="wire-d" stroke-dasharray="2 3"/>
+          <!-- power column (bottom left) -->
+          <rect x="-46" y="232" width="110" height="44" rx="4" class="part"/>
+          <text x="-36" y="250" class="lbl">5 V 8 A brick</text><text x="-36" y="266">5.5 × 2.1 mm plug</text>
+          <rect x="-46" y="292" width="110" height="40" rx="4" class="part"/>
+          <text x="-36" y="310" class="lbl">Jack adapter</text><text x="-36" y="324">screw terminals + / −</text>
+          <line x1="8" y1="276" x2="8" y2="292" class="wire-p"/>
+          <rect x="-46" y="352" width="110" height="34" rx="4" fill="#F2A93B" stroke="#8A5A0B"/>
+          <text x="-36" y="373" class="lbl" style="fill:#1B1F24">WAGO  +5 V</text>
+          <rect x="-46" y="402" width="110" height="34" rx="4" fill="#3A424C" stroke="#14171B"/>
+          <text x="-36" y="423" class="lbl" style="fill:#fff">WAGO  GND</text>
+          <path d="M-20 332 L-20 352" class="wire-p"/>
+          <path d="M30 332 L30 344 L-6 344 L-6 402" class="wire-g"/>
+          <!-- Pi power: two jumpers per rail -->
+          <path d="M64 360 L200 360 L200 60 L314 60" class="wire-p"/>
+          <path d="M64 368 L206 368 L206 72 L314 72" class="wire-p"/>
+          <path d="M64 410 L214 410 L214 84 L314 84" class="wire-g"/>
+          <path d="M64 418 L220 418 L220 132 L314 132" class="wire-g"/>
+          <!-- bus lines along the bottom to PCA9685 V+/GND and ring 1 -->
+          <path d="M64 378 L120 378 L120 456 L500 456 L500 84 L520 84" class="wire-p"/>
+          <path d="M64 428 L112 428 L112 466 L508 466 L508 90 L520 90" class="wire-g"/>
+          <path d="M500 362 L520 362" class="wire-p"/>
+          <path d="M508 368 L520 368" class="wire-g"/>
+          <!-- PCA9685 -->
+          <rect x="520" y="30" width="120" height="110" rx="4" class="part"/>
+          <text x="530" y="50" class="lbl">PCA9685</text>
+          <text x="530" y="66">VCC GND SDA SCL</text>
+          <text x="530" y="86">V+ / GND screw terminal</text>
+          <text x="530" y="106">ch0 pan · ch1 tilt</text>
+          <text x="530" y="126" class="dim">servo plugs: dark wire to GND edge</text>
+          <!-- Display -->
+          <rect x="520" y="170" width="120" height="96" rx="4" class="part"/>
+          <text x="530" y="190" class="lbl">Waveshare 2" LCD</text>
+          <text x="530" y="208">VCC GND DIN CLK</text>
+          <text x="530" y="224">CS DC RST BL</text>
+          <text x="530" y="246" class="dim">8-pin cable, included</text>
+          <path d="M330 156 L440 156 L440 218 L520 218" class="wire-d"/>
+          <path d="M330 180 L448 180 L448 224 L520 224" class="wire-d"/>
+          <path d="M330 192 L456 192 L456 230 L520 230" class="wire-d"/>
+          <!-- rings -->
+          <rect x="520" y="296" width="120" height="96" rx="4" class="part"/>
+          <text x="530" y="316" class="lbl">Ring 1 → Ring 2</text>
+          <text x="530" y="334">5V  GND  DIN</text>
+          <text x="530" y="350">DOUT → ring 2 DIN</text>
+          <text x="530" y="380" class="dim">keep the DIN lead &lt; 15 cm</text>
+          <path d="M330 120 L470 120 L470 340 L520 340" class="wire-d"/>
+          <!-- legend -->
+          <line x1="250" y1="330" x2="280" y2="330" class="wire-p"/><text x="286" y="334" class="dim">+5 V — 22 AWG (Dupont only at the Pi)</text>
+          <line x1="250" y1="348" x2="280" y2="348" class="wire-g"/><text x="286" y="352" class="dim">GND</text>
+          <line x1="250" y1="366" x2="280" y2="366" class="wire-d"/><text x="286" y="370" class="dim">data / SPI — Dupont jumpers</text>
+          <line x1="250" y1="384" x2="280" y2="384" class="wire-s" stroke-dasharray="2 3"/><text x="286" y="388" class="dim">3V3 logic and I2C</text>
+          <text x="-46" y="484" class="dim">Servo and LED current never passes through the Pi: the PCA9685 V+ terminal and the rings feed straight from the WAGO bus.</text>
+        </svg>
+        <figcaption>Wiring map. One 5 V rail, two WAGO lever-nut buses, all signals from the Pi's 40-pin header. Pin 1 is the corner pin nearest the microSD slot.</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>Function</th><th>BCM GPIO</th><th>Pin</th><th>Goes to</th></tr></thead>
+        <tbody>
+          <tr><td>+5 V in</td><td>—</td><td class="mono">2 and 4</td><td>WAGO +5 V (two M-F jumpers)</td></tr>
+          <tr><td>GND</td><td>—</td><td class="mono">6 and 14</td><td>WAGO GND (two M-F jumpers)</td></tr>
+          <tr><td>3V3 out</td><td>—</td><td class="mono">1</td><td>PCA9685 VCC and display VCC</td></tr>
+          <tr><td>GND</td><td>—</td><td class="mono">9</td><td>PCA9685 GND (logic) and display GND</td></tr>
+          <tr><td>I2C SDA / SCL</td><td class="mono">2 / 3</td><td class="mono">3 / 5</td><td>PCA9685 SDA / SCL</td></tr>
+          <tr><td>SPI MOSI / SCLK / CE0</td><td class="mono">10 / 11 / 8</td><td class="mono">19 / 23 / 24</td><td>display DIN / CLK / CS</td></tr>
+          <tr><td>Display DC / RST / BL</td><td class="mono">25 / 27 / 24</td><td class="mono">22 / 13 / 18</td><td>display DC / RST / BL</td></tr>
+          <tr><td>PWM0</td><td class="mono">18</td><td class="mono">12</td><td>ring 1 DIN</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="steps">
+        <li><div><span class="t">Display.</span> Seat the module behind the window, panel toward the lid. Fix with four M2.5 screws and nuts, or hot-glue the PCB corners. Plug in its 8-pin cable.</div><div class="aside"><b>Uses</b> M2.5×8 ×4 + nuts</div></li>
+        <li><div><span class="t">Camera.</span> Peel the lens film. Position the OV5647 board behind the 8 mm hole with the lens through it; fix with two M2 screws and nuts, or a small square of foam tape on the board's back edge, away from the ribbon connector.</div><div class="aside"><b>Uses</b> M2×6 ×2 + nuts</div></li>
+        <li><div><span class="t">Pi.</span> Mount on the back wall with M2.5 × 12 screws: head outside the box, two M2.5 nuts stacked on each screw as a 4 mm spacer, then the board, then a nut. Insert the microSD card.</div><div class="aside"><b>Uses</b> M2.5×12 ×4, M2.5 nuts ×12</div></li>
+        <li><div><span class="t">PCA9685.</span> Same method with two screws. If the six-pin side header and the green screw terminal arrived loose, solder them on first — six joints, two minutes.</div><div class="aside"><b>Uses</b> M2.5×12 ×2, nuts ×6</div></li>
+        <li><div><span class="t">Power inlet.</span> Push a jack adapter into the 12 mm hole from inside so the socket faces out; hot-glue it. Screw 15 cm of red 22 AWG into <b>+</b> and black into <b>−</b>.</div><div class="aside"><b>Polarity.</b> The brick's centre pin is positive. Reversed polarity kills the Pi.</div></li>
+        <li><div><span class="t">LED rings.</span> Stick both rings to the outside of the bottom face, LEDs facing down, centred at x = 45 and 105 mm, with foam tape or three dots of hot glue each. Feed the leads through the 5 mm holes. Join ring 1 <b>DOUT</b> to ring 2 <b>DIN</b>, and 5 V to 5 V, GND to GND.</div><div class="aside">The rings ship with JST leads; mate the connectors, or twist-solder-and-tape three joints.</div></li>
+        <li><div><span class="t">Buses.</span> Use the two 5-way WAGOs. <b>+5 V:</b> red from the jack, red 22 AWG to the PCA9685 <b>V+</b> terminal, ring 1's 5 V lead, and the male pins of two red M-F jumpers whose female ends go on Pi pins <b>2 and 4</b>. <b>GND:</b> black from the jack, black 22 AWG to PCA9685 <b>GND</b>, ring 1's GND lead, two black M-F jumpers to Pi pins <b>6 and 14</b>. Push each wire in to the stop, close the lever, tug-test.</div><div class="aside"><b>Uses</b> WAGO 221-415 ×2<br>The Pi draws under 1 A; two parallel jumpers per rail carry only that. Everything hungry feeds from the WAGO directly.</div></li>
+        <li><div><span class="t">Signals.</span> Dupont F-F jumpers per the table: display's 8 wires to the Pi (BL goes to GPIO 24, not the Waveshare default 18); PCA9685 VCC, GND, SDA, SCL to 3V3, GND, GPIO 2, GPIO 3; ring 1 DIN to GPIO 18.</div><div class="aside">Colour-match the Waveshare cable: VCC red, GND black, then DIN, CLK, CS, DC, RST, BL in order.</div></li>
+        <li><div><span class="t">Camera ribbon.</span> Into the Pi's CSI connector (between HDMI and the audio jack): lift the latch, contacts toward the HDMI side, press the latch down.</div><div class="aside">Reversed ribbon = "No cameras available". Nothing is damaged; flip it.</div></li>
+        <li><div><span class="t">Servos.</span> Bring both leads through the 10 mm hole and onto PCA9685 channel 0 (pan) and 1 (tilt), dark wire toward the board edge marked GND. Leave a loose loop so the head can tilt. Zip-tie the rest.</div><div class="aside">Never connect V+ to the Pi's 5 V pin.</div></li>
+      </ol>
+    </section>
+
+    <section class="ch" id="power">
+      <div class="ch-head"><div class="ch-num">07</div><div><h2>First power-up</h2><div class="ch-meta">20 minutes · check, calibrate, run</div></div></div>
+      <div class="note warn"><b>Before plugging in:</b> jack + to WAGO +5 V, − to GND · Pi pins 2/4 to +5 V and 6/14 to GND · no jumper from the Pi to PCA9685 V+ · display VCC on 3V3, not 5 V · nothing metal under the Pi or the PCA9685.</div>
+      <ol class="steps">
+        <li><div><span class="t">Mount the head.</span> Bolt the back wall to the tilting U-bracket's base with four M3 × 10 screws, nuts inside; tilt the head down by hand to check its lower back edge clears the pan bracket. Extend the post to taste (about 30 cm overall looks right) and lock it. Plug the brick into the head's jack; run the cord down the post with three zip ties, leaving 10 cm of slack at the head.</div><div class="aside"><b>Uses</b> M3×10 ×4 + nuts</div></li>
+        <li><div><span class="t">Power up.</span> After about 40 seconds the face appears and the rings glow warm white. Then stop the service and run the hardware check:<pre><code>ssh &lt;user&gt;@luma.local
+sudo systemctl stop luma
+sudo ~/luma/.venv/bin/python -m luma test-hw --config ~/luma/config.toml</code></pre>You should see red, green, blue, a white border touching every edge, a happy face; the rings cycle colours; the head centres, pans left and right, nods.</div><div class="aside">Anything missing? Chapter 08 has the fix for each symptom.</div></li>
+        <li><div><span class="t">Benchmark (optional).</span> <code>… -m luma bench --config ~/luma/config.toml</code> prints detector, render and display times and the CPU temperature for 30 s. Targets: detect under 60 ms, render under 25 ms, CPU under 70 °C.</div><div class="aside"></div></li>
+        <li><div><span class="t">Calibrate.</span> <code>… -m luma calibrate --config ~/luma/config.toml</code>. Nudge with <kbd>a</kbd>/<kbd>d</kbd> and <kbd>w</kbd>/<kbd>s</kbd> until the head looks straight ahead and level, press <kbd>c</kbd>; find comfortable limits with <kbd>[</kbd> <kbd>]</kbd> <kbd>;</kbd> <kbd>'</kbd>; press <kbd>q</kbd> and paste the printed values into <code>config.toml</code>.</div><div class="aside">If a key moved the head the opposite way to what you expected, set <code>invert = true</code> for that axis.</div></li>
+        <li><div><span class="t">Run it.</span> <code>sudo systemctl start luma</code>. Sit down in front of the lamp. It notices you (surprised, then happy), follows you as you move, and glances around when you leave. Walk away for 90 seconds and it droops and breathes dimly; come back and it wakes up.</div><div class="aside">Logs: <code>journalctl -u luma -f</code></div></li>
+      </ol>
+    </section>
+
+    <section class="ch" id="tune">
+      <div class="ch-head"><div class="ch-num">08</div><div><h2>Tuning and troubleshooting</h2><div class="ch-meta">Everything lives in <code>config.toml</code></div></div></div>
+      <div class="grid2">
+        <div class="prose">
+          <h3>Dials worth knowing</h3>
+          <dl class="kv">
+            <dt><code>tracking.gain_per_s</code></dt><dd>2–4. Snappier vs calmer following.</dd>
+            <dt><code>tracking.deadband</code></dt><dd>0.03–0.08. Larger stops hunting on a still face.</dd>
+            <dt><code>tracking.pan_invert</code></dt><dd>Flip if the head turns away from you.</dd>
+            <dt><code>camera.hflip / vflip</code></dt><dd>Camera mounted upside down.</dd>
+            <dt><code>lamp.max_brightness</code></dt><dd>0.5 default (≈1 A worst case). 0.7 for more light.</dd>
+            <dt><code>behavior.idle_to_sleep_s</code></dt><dd>How long alone before it nods off.</dd>
+            <dt><code>display.rotation</code></dt><dd>90 or 270 if the face is upside down.</dd>
+            <dt><code>servos.*.idle_release_s</code></dt><dd>Servos stop being driven after 4 s at rest (no hum). Set 0 on tilt if the head sags.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Symptoms</h3>
+          <div class="tbl"><table>
+            <tbody>
+              <tr><td>Nothing on the display</td><td>VCC on 3V3 not 5 V; DC/RST/CS pins match config; try <code>rotation = 270</code>; <code>invert = false</code> if colours look negative.</td></tr>
+              <tr><td>Display fine, LEDs dark</td><td><code>dtparam=audio=off</code> present in <code>/boot/firmware/config.txt</code>; service runs as root; DIN on pin 12; rings on the 5 V bus.</td></tr>
+              <tr><td>LEDs flicker or wrong colours</td><td>Shorten the GPIO 18 lead; add a 330 Ω resistor in the data line; or a 1N4001 diode in ring 1's 5 V feed.</td></tr>
+              <tr><td>Servos silent</td><td><code>i2cdetect -y 1</code> must show <code>40</code>; 5 V at the V+ terminal; SDA/SCL not swapped.</td></tr>
+              <tr><td>Head turns away from you</td><td><code>pan_invert = true</code> (or <code>tilt_invert</code>).</td></tr>
+              <tr><td>Head jitters at rest</td><td>Raise <code>deadband</code>; measure 5.0 V at the WAGO under load.</td></tr>
+              <tr><td>"No cameras available"</td><td>Ribbon reversed or unlatched; <code>rpicam-hello --list-cameras</code>.</td></tr>
+              <tr><td>Pi reboots when servos move</td><td>Loose WAGO or thin wire; <code>vcgencmd get_throttled</code> ≠ 0x0 confirms. Plan B: remove the four Pi power jumpers and feed the Pi's micro-USB from a 2 A phone charger.</td></tr>
+              <tr><td>Gimbal loose on the stand</td><td>Snug the Frienda adapter and the lock nut; it is aluminium, so firm, not brutal.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="design">
+      <div class="ch-head"><div class="ch-num">09</div><div><h2>Why it looks like this</h2><div class="ch-meta">Decisions against the brief</div></div></div>
+      <div class="prose">
+        <p><b>Compute in the head.</b> Every earlier lamp robot that ran a camera ribbon or display wires through moving joints reported cable fatigue. With the Pi in the head, only the power cord and two servo leads cross the joints, and both are made for flexing.</p>
+        <p><b>Pi 3 A+, not Zero 2 W, Pi 4 or an ESP32.</b> On the day of sourcing the Zero 2 W was sold out at list price at every US reseller and $82–120 on Amazon; the Pi 4 2 GB was $81 with a 10-day wait and too big for the head; an ESP32-S3 camera board is $21 but would need untested C++ firmware for face detection. The 3 A+ is $25, in stock, 40 % faster than a Zero 2 W and takes the standard camera cable.</p>
+        <p><b>Aluminium gimbal and MG996R.</b> The head weighs about 270 g. Nylon SG90 pan-tilt kits carry that on a plastic bushing and strip gears when bumped; the bearing bracket and 9 kg·cm servos cost $15 more and remove the wobble.</p>
+        <p><b>A microphone stand as base and arm.</b> A 1.2 kg cast-iron disc of the concept's exact diameter with a telescoping post — a lamp base you buy finished, for $16.</p>
+        <p><b>One supply, one bus.</b> An ETL-listed 5 V 8 A brick feeding WAGO lever nuts. Servo start-up spikes are the number-one cause of failed demos in earlier builds; here they never touch the Pi.</p>
+        <p><b>Two axes, not four.</b> The concept's balanced arm needs springs, bearings and printed linkages. Pan and nod are what the demo actually uses; a "lean" is faked convincingly by a nod plus an expression.</p>
+        <p>Three alternative architectures were drafted and scored by independent reviewers against the same rubric; the fatal flaws they raised (unbuyable compute, servo current through the Pi header, plastic gimbals, nuts colliding with servo bodies, no bring-up tooling) each shaped the design above.</p>
+      </div>
+    </section>
+
+    <section class="ch" id="code">
+      <div class="ch-head"><div class="ch-num">10</div><div><h2>The software</h2><div class="ch-meta">Python, in the <code>software/</code> folder · 22 tests</div></div></div>
+      <div class="prose">
+        <p>The detector thread grabs frames and runs OpenCV's YuNet face detector at 160 × 120 (1–2 ms on a laptop, an estimated 30–50 ms on the 3 A+). The tracker turns the normalised image error into a proportional pan/tilt correction with a dead-band and a per-step cap, so it converges without hunting even though the camera moves with the head. Servo targets pass through easing and a slew limit so motion reads as animated rather than robotic, and the residual error steers the eyes so the face looks at you before the head arrives.</p>
+        <p>The face is procedural: eyes are rounded rectangles squashed for blinks, cut by a black ellipse for happy crescents and a slanted lid for sad or annoyed; the mouth is an arc or an "o". Every parameter is a number, so any two of the twelve expressions tween. A small state machine (sleeping, waking, engaged, searching, idle) chooses expressions, head gestures and light: warm white when you are there, a pulse when surprised, a dim breathing glow when asleep.</p>
+        <h3>Try it on your laptop before the parts arrive</h3>
+        <pre><code>cd software
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e ".[sim,dev]"
+python -m luma sim          # webcam + a window with the face, LEDs and a pan/tilt gauge
+pytest                      # 22 tests</code></pre>
+        <h3>On the Pi</h3>
+        <div class="tbl"><table>
+          <tbody>
+            <tr><td class="mono">luma run</td><td>what the systemd service runs</td></tr>
+            <tr><td class="mono">luma test-hw</td><td>display colours → LED colours → servo sweep</td></tr>
+            <tr><td class="mono">luma calibrate</td><td>interactive servo centre and limits, prints config values</td></tr>
+            <tr><td class="mono">luma bench</td><td>detector / render / display timing and CPU temperature</td></tr>
+            <tr><td class="mono">luma faces</td><td>renders every expression to one PNG</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer><div class="wrap">Luma assembly manual · parts and prices verified 11 September 2026 · the checklist ticks are saved in this browser only.</div></footer>
+
+<script>
+(function(){
+  var KEY='luma-bom-v1', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  var rows=document.querySelectorAll('table.bom tr[data-k]');
+  rows.forEach(function(tr){
+    var k=tr.getAttribute('data-k'), cb=tr.querySelector('input[type=checkbox]');
+    if(!cb) return;
+    if(state[k]){ cb.checked=true; tr.classList.add('done'); }
+    cb.addEventListener('change',function(){
+      tr.classList.toggle('done',cb.checked);
+      state[k]=cb.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+    });
+  });
+})();
+</script>
+
+</body></html>

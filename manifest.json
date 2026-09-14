@@ -1,0 +1,234 @@
+{
+  "format": "luxobench-public-export-v1",
+  "description": "SHA-256 checksums of the public benchmark files, excluding this manifest.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 75,
+      "sha256": "ffc95b0a0963108ab4cb604ee55fb9e412072384ecdf2b21717a324688e3ba0f"
+    },
+    ".gitignore": {
+      "bytes": 20,
+      "sha256": "2bdfdb216230559f36faf46907142b8afd478401150f810e1ddaf9a4fdcc656c"
+    },
+    "LICENSES.md": {
+      "bytes": 1288,
+      "sha256": "9df25a6977991a6a7b5c25610dd8023aa60b0d14d26647a2581c1a18075c88f6"
+    },
+    "README.md": {
+      "bytes": 2928,
+      "sha256": "873e949cd37c5bc129abe2fbd6c8fda70a6685be1cdbc7fd8e6c2a3f83ea78c4"
+    },
+    "media/claude-poster.jpg": {
+      "bytes": 36436,
+      "sha256": "c7bdaaadfe650e63e5eaf8473df26aa62ace2031a9086c599571dd14612af399"
+    },
+    "media/claude.mp4": {
+      "bytes": 927789,
+      "sha256": "068088293dad299e175b2f9bd29f87b27ee2570599f286982621af3b4c83f3ac"
+    },
+    "media/codex-poster.jpg": {
+      "bytes": 168992,
+      "sha256": "adce76fb272d4fb8003a5c564a3c5bac1f30baa2be80028743b1c86a16bddf4f"
+    },
+    "media/codex.mp4": {
+      "bytes": 3640763,
+      "sha256": "6e59eb10f973db2963a89b62b374c9b93d7560638d72bdb65626edfa4102c711"
+    },
+    "media/grok-astra-poster.jpg": {
+      "bytes": 56549,
+      "sha256": "038cc32c7d51ab4bd77c4e2e532b25b0583ab06b7aa3b7f2ebb56faa077e4b99"
+    },
+    "media/grok-astra.mp4": {
+      "bytes": 1302267,
+      "sha256": "e4f58ca5d651aeda35e2c228fe6f60e09ccb5a86bb507d6d5cbd02df745f1f1b"
+    },
+    "media/grok-poster.jpg": {
+      "bytes": 75121,
+      "sha256": "6d686aa05911c0b3a00b5ae49fd581b9a9cbe3f3a895239c11d40ed8cf34ca1f"
+    },
+    "media/grok.mp4": {
+      "bytes": 5990679,
+      "sha256": "ca5448266066f9b3be243803d44b8e8b6482b084e64feac37991334ae5cc4120"
+    },
+    "models/fable-5.1/LICENSE-YuNet.txt": {
+      "bytes": 1085,
+      "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958"
+    },
+    "models/fable-5.1/README.md": {
+      "bytes": 4451,
+      "sha256": "7d74a86752fdbc8eaf3cc1f010ac244bf4e8ce949055870c2cdbb33cc96352fc"
+    },
+    "models/fable-5.1/all-files.zip": {
+      "bytes": 1583983,
+      "sha256": "a540fdd63c02990382fde86b6e41ceb9ad57cf6b37d5eb1884ae71037707dc98"
+    },
+    "models/fable-5.1/bom.csv": {
+      "bytes": 2769,
+      "sha256": "1b8a5da5d9873e5ad30181716885247d83462ad8e1e60edcbd9c9f89de5a1e1d"
+    },
+    "models/fable-5.1/build-guide.html": {
+      "bytes": 65138,
+      "sha256": "ef55bd27229282d78be7676b38a04e7a018231ea8aefac765ebbb5dc1df9f81b"
+    },
+    "models/fable-5.1/parts.json": {
+      "bytes": 5478,
+      "sha256": "33d255f8c73af4ede7be11e6a05aae59931d73aa98a20ee1a13d6d316f04ad10"
+    },
+    "models/fable-5.1/render-source.zip": {
+      "bytes": 601704,
+      "sha256": "6f10b953dacc0814fa1d40df02029f623db5d05cedd412357d1770d6db97aa00"
+    },
+    "models/fable-5.1/software.zip": {
+      "bytes": 256501,
+      "sha256": "8a72e885aa65d29b886330a4f66a31e0ee9519c0b3748281be458dfa16f5e4e6"
+    },
+    "models/gpt-6-astra/README.md": {
+      "bytes": 3774,
+      "sha256": "e56b76bc0caa0e7c8018ea41ae7accb56300d69f04850092a958f6658d7ea4eb"
+    },
+    "models/gpt-6-astra/all-files.zip": {
+      "bytes": 7672029,
+      "sha256": "b4ba2045682db147dd578986f2efdc49398ed59f8a633829e08a3f27b87144e2"
+    },
+    "models/gpt-6-astra/bom.csv": {
+      "bytes": 1263,
+      "sha256": "984eacce8507085e79ad6ef4e53114af6a6beb2428db64a3c441fe4fea3bdf06"
+    },
+    "models/gpt-6-astra/build-guide.pdf": {
+      "bytes": 370528,
+      "sha256": "4b6e2f06ee770c4a5d76f33bd0add9e76c44535cc6489e4582fb1cc83898f94f"
+    },
+    "models/gpt-6-astra/manifest.json": {
+      "bytes": 1013,
+      "sha256": "6a3e78da6100d3833c0938ab0d0ae094504968a35535e572e640fb90aca3e92d"
+    },
+    "models/gpt-6-astra/parts.json": {
+      "bytes": 2970,
+      "sha256": "a372e00c09e7c490d3f1734540e31ede68d4c140c1e2030cb5c67f71b0aa8cf6"
+    },
+    "models/gpt-6-astra/render-source.zip": {
+      "bytes": 1943364,
+      "sha256": "fc1eccce0b399e4fe7733d04330574f2fcaf3fde3902575ec2608b67815b8b98"
+    },
+    "models/gpt-6-astra/scene.blend": {
+      "bytes": 8077637,
+      "sha256": "3e8251bd65fbbc3410d90aa4de4fb2a4a77beb0c392fddbc6a504bca603be71d"
+    },
+    "models/gpt-6-astra/software.zip": {
+      "bytes": 31578,
+      "sha256": "ff9ab313ac1449fd5e47685d2cddce68fe5c28c8e4e491bc3cae14249807fdd8"
+    },
+    "models/grok-4.6/README.md": {
+      "bytes": 6701,
+      "sha256": "f2b1c2d2e018808964d585a1742e071836756cb97bcd27fb84bb460091cb9c18"
+    },
+    "models/grok-4.6/all-files.zip": {
+      "bytes": 6353917,
+      "sha256": "ec996ee9b1205b36a27f931a424c0ea5414042863fb805172aebfe134e492b58"
+    },
+    "models/grok-4.6/astra-render/README.md": {
+      "bytes": 4761,
+      "sha256": "2489dc1d264ac87117c36d38780894245c971b862ed66c2d601244e0355acb1a"
+    },
+    "models/grok-4.6/astra-render/scene.blend": {
+      "bytes": 4964515,
+      "sha256": "295fa0d6879bdb726d3272355475791651c99216d82249dbcd20d28042cf5281"
+    },
+    "models/grok-4.6/astra-render/source-manifest.json": {
+      "bytes": 1342,
+      "sha256": "8edf6298448cab013183e2c99fa91804d46448b1943e5d0f945837454548c0a3"
+    },
+    "models/grok-4.6/astra-render/source.zip": {
+      "bytes": 537012,
+      "sha256": "932e7b2b5c584496613f6704b9f8afade4d92bb1cd777b3981a026c38745586e"
+    },
+    "models/grok-4.6/astra-render/video-manifest.json": {
+      "bytes": 3622,
+      "sha256": "b142f529ac5d5dc6d8cdb5192b318b425af42d510685978708fb78b18edd42f0"
+    },
+    "models/grok-4.6/bom.csv": {
+      "bytes": 2140,
+      "sha256": "17c26dde1c2b30e6f24da9d3b7aad5a165ae4bec797521a8bc3215fddc8189b9"
+    },
+    "models/grok-4.6/build-guide.html": {
+      "bytes": 15495,
+      "sha256": "6d2497a441d158ad5125632286c70c674969bcf78582e2fdaa5d60f7ac577ba5"
+    },
+    "models/grok-4.6/firmware/LUNA/LUNA.ino": {
+      "bytes": 9184,
+      "sha256": "830c0b9d58db73ea1cde772ad998c51c2a954b04a8ba627cb821c7c1c29e8662"
+    },
+    "models/grok-4.6/firmware/README.txt": {
+      "bytes": 1163,
+      "sha256": "34d9a347a05dc3317cde5484d41ca2e725a37f4cf2a219d0a59f6031150ca001"
+    },
+    "models/grok-4.6/manifest.json": {
+      "bytes": 5009,
+      "sha256": "aba3a463497372e134b0fef1626247047b166b215d7ef5f7c27fe9ef8138234a"
+    },
+    "models/grok-4.6/mechanical/generate_stls.py": {
+      "bytes": 6394,
+      "sha256": "04f3a0bce7568df340e19d44a92377222d7ff003920581ba6d0b1d450315fed0"
+    },
+    "models/grok-4.6/mechanical/prints/luna_arm_lower.stl": {
+      "bytes": 12284,
+      "sha256": "ca98292a47c719eb242dcddd061141632c4e648e3333d85e1eab652698671b14"
+    },
+    "models/grok-4.6/mechanical/prints/luna_arm_upper.stl": {
+      "bytes": 9884,
+      "sha256": "94119b3c84f883d69cac4ee906310eb9dc4cdf756f0444a32f179861b83d5530"
+    },
+    "models/grok-4.6/mechanical/prints/luna_base.stl": {
+      "bytes": 48684,
+      "sha256": "cb7758182a084abbaecade57b631a7af321455623c4c3b180b8219e7caf3c6ee"
+    },
+    "models/grok-4.6/mechanical/prints/luna_bezel.stl": {
+      "bytes": 3684,
+      "sha256": "b302f13062c3417161c5f01857a6dbba7afc1bc963076b1b626fabfb0631fdb9"
+    },
+    "models/grok-4.6/mechanical/prints/luna_elbow_drum.stl": {
+      "bytes": 10484,
+      "sha256": "c791a8b0c267c3cb2f241eb747ad8cae871099dbb59f6da6d362b8d2598c54b1"
+    },
+    "models/grok-4.6/mechanical/prints/luna_head_back.stl": {
+      "bytes": 16484,
+      "sha256": "2caded2406b59991c07078b510be237ac5ba7b6e8bfea371b13786e5cc91fa3c"
+    },
+    "models/grok-4.6/mechanical/prints/luna_head_front.stl": {
+      "bytes": 12884,
+      "sha256": "a89775019dbc355b31be3dd815fa916ea4f3d55f729b3770e2b08cc97a6c87d7"
+    },
+    "models/grok-4.6/parts.json": {
+      "bytes": 7020,
+      "sha256": "cc5898dded4fd7cff9b5c3d25ec8eeac996551c80e4a63725388341b56f0e75b"
+    },
+    "models/grok-4.6/print-STLs.zip": {
+      "bytes": 28634,
+      "sha256": "200fc3d4ea8c70758cf8c3ed8fcaf868d4c64364f22b6582f9fc0f923bd6d601"
+    },
+    "models/grok-4.6/scene-source.zip": {
+      "bytes": 16564,
+      "sha256": "1006e5b1d6d543eeff44aef552814b39d99bfa2ac2106d9b810c7fa0cf4f6275"
+    },
+    "models/grok-4.6/software.zip": {
+      "bytes": 12860,
+      "sha256": "86f78fd24e08a71effedbe2caa89d66b02679ee4de292bddf7be43af57c7a826"
+    },
+    "prompt/README.md": {
+      "bytes": 2217,
+      "sha256": "396748a64a03c862821698fddcc84304080a7eeef05b060841279038bedb9b45"
+    },
+    "prompt/concept.mp4": {
+      "bytes": 1622536,
+      "sha256": "a987a1f2ab6fd3032fed0297d5ccf39acc05372d617c2255d898c5e1db2c7e2a"
+    },
+    "prompt/prompt.txt": {
+      "bytes": 1648,
+      "sha256": "f1483d16fe8e0eb09689efb967272264135fc46693ba677bb9b881e22d81b96f"
+    },
+    "prompt/shared-concept.step": {
+      "bytes": 1745175,
+      "sha256": "0f06f05efdba8b88407cc4c963f127f09fa1ec3f76f61be8803fdf1f5da38aa1"
+    }
+  }
+}

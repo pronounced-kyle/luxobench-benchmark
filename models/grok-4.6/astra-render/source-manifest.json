@@ -1,0 +1,42 @@
+{
+  "source": "User-supplied Grok workspace, final STL package",
+  "originals_unchanged": true,
+  "files": [
+    {
+      "file": "luna_arm_lower.stl",
+      "sha256": "ca98292a47c719eb242dcddd061141632c4e648e3333d85e1eab652698671b14",
+      "bytes": 12284
+    },
+    {
+      "file": "luna_arm_upper.stl",
+      "sha256": "94119b3c84f883d69cac4ee906310eb9dc4cdf756f0444a32f179861b83d5530",
+      "bytes": 9884
+    },
+    {
+      "file": "luna_base.stl",
+      "sha256": "cb7758182a084abbaecade57b631a7af321455623c4c3b180b8219e7caf3c6ee",
+      "bytes": 48684
+    },
+    {
+      "file": "luna_bezel.stl",
+      "sha256": "b302f13062c3417161c5f01857a6dbba7afc1bc963076b1b626fabfb0631fdb9",
+      "bytes": 3684
+    },
+    {
+      "file": "luna_elbow_drum.stl",
+      "sha256": "c791a8b0c267c3cb2f241eb747ad8cae871099dbb59f6da6d362b8d2598c54b1",
+      "bytes": 10484
+    },
+    {
+      "file": "luna_head_back.stl",
+      "sha256": "2caded2406b59991c07078b510be237ac5ba7b6e8bfea371b13786e5cc91fa3c",
+      "bytes": 16484
+    },
+    {
+      "file": "luna_head_front.stl",
+      "sha256": "a89775019dbc355b31be3dd815fa916ea4f3d55f729b3770e2b08cc97a6c87d7",
+      "bytes": 12884
+    }
+  ],
+  "render_changes": "Scene pose, component/mount proxies, materials, render-only shell union and edge softness, scripted yaw and expressions. See README.md."
+}

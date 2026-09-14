@@ -1,0 +1,16 @@
+id,part,vendor,quantity,line_price_usd,category,source_lead_estimate,url,price_date,tax_shipping_included
+xiao,Seeed XIAO ESP32-S3 Sense,Amazon,1,23.99,Brain,2-day Prime,https://www.amazon.com/dp/B0C69FFVHH,not supplied,no
+oled,"2.42"" SSD1309 OLED, white, 128×64, I2C",Amazon,1,15.99,Face,2-day Prime,https://www.amazon.com/dp/B0B2R57SCJ,not supplied,no
+servos,"MG996R metal-gear servos, 2-pack",Amazon,1,13.98,Motion,2-day Prime,https://www.amazon.com/dp/B09JWK494C,not supplied,no
+leds,WS2812B 8-LED ring,Amazon,1,6.99,Light,2-day Prime,https://www.amazon.com/dp/B0BYD57BHB,not supplied,no
+psu,5V 3A USB-C supply with switch cable,Amazon,1,12.99,Power,2-day Prime,https://www.amazon.com/dp/B0C141NVDH,not supplied,no
+panel,"USB-C panel-mount extension, 30 cm",Amazon,1,11.98,Power,2-day Prime,https://www.amazon.com/dp/B0FQNPK1SQ,not supplied,no
+wires,ELEGOO 120-piece jumper wire kit,Amazon,1,6.98,Wiring,2-day Prime,https://www.amazon.com/dp/B01EV70C78,not supplied,no
+proto,"Double-sided prototype PCBs, 5-pack",Amazon,1,7.49,Wiring,2-day Prime,https://www.amazon.com/dp/B072Z7Y19F,not supplied,no
+caps,"470 µF 16V electrolytic capacitors, 10-pack",Amazon,1,6.49,Wiring,2-day Prime,https://www.amazon.com/dp/B07LF3S94T,not supplied,no
+screws,M3 nylon screw / nut assortment,Amazon,1,10.99,Hardware,2-day Prime,https://www.amazon.com/dp/B06XVSPWBW,not supplied,no
+feet,Self-adhesive rubber bumper feet,Amazon,1,5.99,Hardware,2-day Prime,https://www.amazon.com/dp/B07PP1Q9V8,not supplied,no
+heatshrink,Heat-shrink tubing assortment,Amazon,1,6.99,Wiring,2-day Prime,https://www.amazon.com/dp/B07GK6FZY8,not supplied,no
+prints,3D-printed body kit (white PLA),Print service,1,34.00,Body,3–8 days,https://jlc3dp.com/,not supplied,no
+bands,"Office rubber bands, #64",Household,8,0.00,Hardware,On hand,https://github.com/pronounced-kyle/luxobench-benchmark/blob/main/models/grok-4.6/README.md#household-parts,not supplied,no
+ballast,Eight US quarters or M8 washers,Household,8,2.00,Hardware,On hand,https://github.com/pronounced-kyle/luxobench-benchmark/blob/main/models/grok-4.6/README.md#household-parts,not supplied,no

@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 3774,
+    "sha256": "e56b76bc0caa0e7c8018ea41ae7accb56300d69f04850092a958f6658d7ea4eb"
+  },
+  "all-files.zip": {
+    "bytes": 7672029,
+    "sha256": "b4ba2045682db147dd578986f2efdc49398ed59f8a633829e08a3f27b87144e2"
+  },
+  "bom.csv": {
+    "bytes": 1263,
+    "sha256": "984eacce8507085e79ad6ef4e53114af6a6beb2428db64a3c441fe4fea3bdf06"
+  },
+  "build-guide.pdf": {
+    "bytes": 370528,
+    "sha256": "4b6e2f06ee770c4a5d76f33bd0add9e76c44535cc6489e4582fb1cc83898f94f"
+  },
+  "parts.json": {
+    "bytes": 2970,
+    "sha256": "a372e00c09e7c490d3f1734540e31ede68d4c140c1e2030cb5c67f71b0aa8cf6"
+  },
+  "render-source.zip": {
+    "bytes": 1943364,
+    "sha256": "fc1eccce0b399e4fe7733d04330574f2fcaf3fde3902575ec2608b67815b8b98"
+  },
+  "scene.blend": {
+    "bytes": 8077637,
+    "sha256": "3e8251bd65fbbc3410d90aa4de4fb2a4a77beb0c392fddbc6a504bca603be71d"
+  },
+  "software.zip": {
+    "bytes": 31578,
+    "sha256": "ff9ab313ac1449fd5e47685d2cddce68fe5c28c8e4e491bc3cae14249807fdd8"
+  }
+}

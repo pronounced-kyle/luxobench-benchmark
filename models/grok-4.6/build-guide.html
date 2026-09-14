@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNA — Grok 4.6 build guide | Luxobench</title>
+<meta name="description" content="The supplied Grok 4.6 LUNA build instructions, parts, firmware notes and untested-design warning.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#243038;font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 24px 64px}a{color:#236450}h1{font-size:36px;line-height:1.15}h2{margin-top:36px;font-size:24px}h3{margin:0;font-size:20px}p{margin:12px 0}li{margin:8px 0}.warning{background:#fff0d1;border:2px solid #a44b16;padding:18px 22px}.warning strong{display:block}.meta{color:#62726c;font-size:14px}.steps>li{padding:20px;margin:22px 0;border:1px solid #c3cbc1;background:#fff}.steps{padding-left:22px}.tip{background:#edf1e5;padding:12px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #c3cbc1}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e7ebe1;padding:20px;font:13px/1.5 ui-monospace,monospace}code{overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:18px}@media(max-width:520px){main{padding:20px 16px}h1{font-size:28px}.steps>li{padding:14px}td,th{padding:8px 3px;font-size:12px}}
+</style></head><body><main>
+<aside class="warning" role="note"><strong>Unbuilt and untested model output</strong>These designs are what each model produced in one shot. They have not been built or tested. They may not work at all and could be dangerous to build or use. Do not attempt to build them unless you have the knowledge and experience to assess and address the risks.</aside>
+<p class="meta">Luxobench · Grok 4.6 · Imported September 13, 2026</p><h1>LUNA build guide</h1>
+<p>This standalone reader reproduces the original ten steps from <code>src/lib/build-steps.ts</code> and the wiring/print/firmware information from the supplied application. Model claims and instructions below are preserved for inspection; they are not a validated build procedure.</p>
+<nav><a href="https://luxobench.com">Back to Luxobench</a><a href="https://github.com/pronounced-kyle/luxobench-benchmark/tree/main/models/grok-4.6">Review all files on GitHub</a><a href="#steps">Original build steps</a></nav>
+<h2>Parts and timing</h2><p><strong>$166.85</strong> is the undated source estimate before tax and shipping: $130.85 Amazon components, $34 printed body and $2 coin ballast. Supplier prices and availability have not been independently checked. <strong>3–8 days</strong> is the source's printed-body lead estimate; Amazon components are claimed at 2 days. Assembly is estimated at about 4 hours after prints arrive.</p>
+<p id="household">The BOM assumes eight #64 rubber bands are on hand ($0) and eight US quarters contribute $2 total ballast. Additional tools, pigtails/adapters or fabrication corrections may increase cost.</p>
+<h2>Known discrepancies in the supplied output</h2><ul><li>The camera code tracks the centroid of changes between grayscale frames. It does not identify people, faces, waves or thumbs-up gestures.</li><li>The firmware stops processing camera frames while asleep. Consequently camera motion cannot wake it from its 45-second inactivity sleep; a serial or web command is needed.</li><li>Step 9 describes a serial &#x27;r&#x27; range sweep, but the supplied sketch has no &#x27;r&#x27; handler. Its serial handlers are c, s, w and 1–4.</li><li>The guide describes a six-wire ribbon but lists seven signals. The mechanical source includes solid drill/axle hints; STL fit, holes, servo mounting, load capacity and electrical behavior have not been validated.</li><li>The optional underlight diffuser mentioned in the guide is not among the seven supplied STL files. Additional pigtails/adapters and some tools mentioned in the guide are not separate priced BOM lines.</li><li>The displayed $166.85 total adds the 15 source line estimates once. The $2 ballast line is the total face value of eight quarters. An unused quantity-multiplying source helper would count that value eight times and return $180.85.</li></ul>
+<h2>Original wiring table</h2><p>XIAO ESP32-S3 Sense in the head. The source specifies a separate 5 V supply rail for motors and common ground. This table is reproduced from <code>src/routes/build.tsx</code>.</p>
+<table><thead><tr><th>Signal</th><th>XIAO pin</th><th>Goes to</th></tr></thead><tbody><tr><td>OLED SDA</td><td>D4 (GPIO5)</td><td>OLED SDA</td></tr><tr><td>OLED SCL</td><td>D5 (GPIO6)</td><td>OLED SCL</td></tr><tr><td>OLED VCC</td><td>3V3</td><td>OLED VCC</td></tr><tr><td>Yaw servo</td><td>D1 (GPIO2)</td><td>Orange wire</td></tr><tr><td>Lean servo</td><td>D3 (GPIO4)</td><td>Orange wire</td></tr><tr><td>LED ring DIN</td><td>D8 (GPIO7)</td><td>Ring data in</td></tr><tr><td>Servo &amp; LED 5V</td><td>PSU 5V rail</td><td>Red wires + 470 µF</td></tr><tr><td>Common GND</td><td>GND</td><td>Every module</td></tr></tbody></table>
+<h2 id="steps">Original ten build steps</h2><p><strong>Package path:</strong> the original Arduino sketch is at <a href="firmware/LUNA/LUNA.ino"><code>firmware/LUNA/LUNA.ino</code></a>. The original step text below uses the source app's shorter download path.</p><ol class="steps"><li><h3>Unbox and inventory</h3><p class="meta">10 min · None</p><p>Lay every Amazon part on the desk and check it against the kit list. You should have the XIAO Sense (tiny board with a camera hat), the 2.42 inch OLED, two MG996R servos with horns and screws, the LED ring, the 5V 3A supply, jumper wires, proto PCB, capacitors, M3 nylon hardware, rubber feet, USB-C panel cable, and heat-shrink.</p><p>If a 3D print has not arrived yet, skip to step 3 and run the electronics on the bench. LUNA will track and make faces without a shell.</p><p class="tip"><strong>Source note:</strong> The XIAO camera is a clip-on hat. Seat it fully; a loose camera is the number-one boot failure.</p></li>
+<li><h3>Solder headers on the XIAO</h3><p class="meta">20 min · Soldering iron, sponge</p><p>If your XIAO did not come pre-soldered, insert the two 7-pin headers from the bottom (USB-C facing you, camera hat off) and solder from the top. Keep the iron on each pad about one second.</p><p>Re-seat the camera hat after the board cools. The lens should point away from the USB-C connector — that is the front of LUNA’s head.</p></li>
+<li><h3>Flash firmware before you wire anything else</h3><p class="meta">15 min · Computer, USB-C cable</p><p>Install Arduino IDE 2. In Boards Manager, add the Espressif ESP32 package (3.x). Select board: XIAO_ESP32S3. Enable PSRAM. Set USB CDC on boot: Enabled.</p><p>Install libraries: U8g2, ESP32Servo, Adafruit NeoPixel.</p><p>Open firmware/LUNA.ino from this site’s download. Plug the XIAO in. Hold the BOOT button, tap RESET, release BOOT. Click Upload.</p><p>On success the serial monitor at 115200 prints LUNA boot, and the board’s tiny LED blinks. You have power-up. The 30-point bar is already cleared.</p><p class="tip"><strong>Source note:</strong> If upload fails, install the USB JTAG driver and try a different cable. Charge-only cables will not flash.</p></li>
+<li><h3>Bench harness (the first time it comes alive)</h3><p class="meta">30 min · Iron, flush cutters</p><p>On the proto PCB, make a 5V rail and a GND rail. Solder one 470 µF capacitor across them, stripe to ground.</p><p>Feed 5V and GND from the USB-C supply (use the switch-cable’s 5V/GND, or the XIAO 5V pin only for logic — never run servos through the XIAO 5V pin).</p><p>OLED: VCC to 3V3 on the XIAO, GND to GND, SDA to D4, SCL to D5. If the screen is blank, swap SDA/SCL once; some cheap modules label them backwards.</p><p>Servos: brown to GND, red to the 5V rail, yellow/orange yaw to D1, lean to D3.</p><p>LED ring: DIN to D8, 5V to the 5V rail, GND to GND. Add a 330 Ω resistor on DIN if you have one; it is optional.</p><p>Power on. The OLED should draw a face, the ring should glow warm, and both servos should center. Wave a hand in front of the camera — the face goes happy and the yaw servo follows.</p><p class="tip"><strong>Source note:</strong> If servos chatter, the supply is weak or the capacitor is missing. Do not use a laptop USB port as the only 5V source.</p></li>
+<li><h3>Print or collect the body</h3><p class="meta">Overnight · None on your bench</p><p>Download the STL zip from the Prints page. Order white PLA from JLCPCB 3D (process: FDM, 0.2 mm, 15% gyroid, 3 walls) or print at a library.</p><p>You need: 1× base, 1× head front, 1× head back, 2× lower arm, 2× upper arm, 2× elbow drum, 1× bezel. Optional: 1× underlight diffuser in natural/white PLA.</p><p>While that ships, keep using the bench harness. LUNA already tracks.</p></li>
+<li><h3>Fit the base: yaw servo, ballast, USB-C</h3><p class="meta">25 min · Phillips #1, 16 mm step bit or knife</p><p>Press the yaw MG996R into the center pocket, spline up. Four nylon M3×12 screws into the servo ears.</p><p>Drop eight quarters into the ballast ring around the servo. Tape them down so they do not rattle.</p><p>Drill or open the 16 mm USB-C hole at the rear dimple. Seat the panel-mount USB-C, nut on the inside. Plug the male end into a short pigtail that hits the proto 5V/GND and, if you want live USB, a second pigtail to the XIAO USB-C with an OTG adapter — or simply keep the XIAO USB reachable through the head’s rear slot for firmware updates.</p><p>Stick four rubber feet under the base.</p></li>
+<li><h3>Build the parallelogram</h3><p class="meta">35 min · M3 hardware, rubber bands</p><p>Each side is a parallelogram: lower arm, elbow drum, upper arm. Pivot on M3×20 nylon screws with a nut just snug — the joint must move, not clamp.</p><p>Press the lean servo into the shoulder pocket of the base (spline toward the right lower arm). Screw the single-arm horn to the right lower arm with the servo’s self-tapping screws. Neutral (90°) should put the arms roughly upright, head about 280 mm off the desk.</p><p>Loop two #64 rubber bands from the lower-arm pegs to the base pegs on each side. They replace the CAD springs and keep the servo from fighting gravity.</p><p>Route a 6-wire ribbon (5V, GND, D1, D3, D4/SDA, D5/SCL, D8) up the hollow of the left lower arm. Leave a service loop at the elbow.</p><p class="tip"><strong>Source note:</strong> If the head leans by itself, add a third rubber band. If the servo cannot lift, remove a band. Balance first, firmware second.</p></li>
+<li><h3>Assemble the head</h3><p class="meta">30 min · Iron, tape</p><p>Hot-air or tape the OLED into the bezel, glass facing out. The 2.42 inch module sits in the rectangular window; the bezel hides the PCB.</p><p>Seat the XIAO in the head-front camera boss, lens through the 8 mm hole, USB-C toward the rear slot.</p><p>Stick the LED ring to the underside of the head, diodes pointing down. A square of parchment or the printed diffuser goes under it.</p><p>Solder the harness: OLED I2C, LED DIN, and 5V/GND. Do not pinch the camera flex.</p><p>Close the head-back with four M3×12 screws. The head should feel like a smooth rounded bar, camera bump on top.</p></li>
+<li><h3>Mount the head and trim motion</h3><p class="meta">20 min · Serial monitor</p><p>Screw the upper arms to the head’s wrist bosses. Check that the parallelogram keeps the OLED vertical as you lean the shoulder by hand.</p><p>Power on. In the serial monitor, type <code>c</code> to re-center, <code>r</code> to run a range sweep. Edit YAW_MIN/MAX and LEAN_MIN/MAX in the firmware if a horn binds.</p><p>Stand a meter in front of LUNA and walk slowly left and right. The yaw should follow within about a second. Lean in and the lamp should tip toward you, light coming on.</p></li>
+<li><h3>Tune the personality</h3><p class="meta">15 min · None</p><p>Join the Wi-Fi AP <code>LUNA-Lamp</code> (password <code>lumenlumen</code>) and open http://192.168.4.1 for brightness, tracking on/off, and a forced expression.</p><p>If tracking is jumpy, raise TRACK_THRESHOLD in firmware. If it ignores you, lower it, or add a desk lamp behind you so you contrast against the wall.</p><p>Put LUNA at the back of the desk, cable dropping behind. Press the supply switch. The face should blink, then rest at a slight smile.</p></li></ol>
+<h2>Original print specification</h2><p>The source specifies white PLA, FDM, 0.2 mm layers, 15% infill (25% for the base), and three walls. It names JLCPCB 3D and PCBWay as print services. No manufacturing quote, fit test or validation is supplied.</p><ul><li>1 × <code>luna_base.stl</code> — Base</li><li>1 × <code>luna_head_front.stl</code> — Head front</li><li>1 × <code>luna_head_back.stl</code> — Head back</li><li>2 × <code>luna_arm_lower.stl</code> — Lower arm</li><li>2 × <code>luna_arm_upper.stl</code> — Upper arm</li><li>2 × <code>luna_elbow_drum.stl</code> — Elbow drum</li><li>1 × <code>luna_bezel.stl</code> — OLED bezel</li></ul>
+<p>The optional diffuser mentioned in step 5 is not included. The original generator and STL files are preserved in the package.</p>
+<h2>Original firmware flash notes</h2><pre>LUNA firmware — flash notes
+===========================
+
+Board: Seeed XIAO ESP32-S3 Sense
+IDE:   Arduino IDE 2.x
+Core:  esp32 by Espressif, 3.x
+
+1. Arduino → Preferences → Additional boards manager URLs:
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+2. Boards Manager: install &quot;esp32&quot; (Espressif).
+
+3. Tools menu:
+   Board: XIAO_ESP32S3
+   PSRAM: OPI PSRAM
+   USB CDC On Boot: Enabled
+   Upload Speed: 921600
+   Port: the new USB serial device
+
+Pins (XIAO ESP32-S3 Sense)
+   OLED SDA  D4
+   OLED SCL  D5
+   Yaw servo D1
+   Lean servo D3
+   LED ring  D8
+   5V rail   PSU (not XIAO 5V)
+   GND       common
+
+4. Library Manager: U8g2, ESP32Servo, Adafruit NeoPixel.
+
+5. Open LUNA.ino. Plug in the XIAO.
+   Hold BOOT, tap RESET, release BOOT. Click Upload.
+
+6. Serial Monitor 115200. You should see:
+   LUNA boot
+   camera ok
+   AP LUNA-Lamp  http://192.168.4.1
+
+If the OLED is blank, try the other SSD1309 constructor in the sketch
+(NONAME0 instead of NONAME2), or swap D4/D5.
+
+If servos twitch: power them from the 5V 3A supply, not the XIAO 5V pin,
+and keep the 470 µF capacitor across the servo rail.
+
+Wi-Fi AP password: lumenlumen
+</pre>
+<h2>Provenance</h2><p>Source: the Grok workspace supplied by the benchmark owner. Its model label is Grok 4.6. Original pricing and revision timestamps were not supplied. Source hashes are recorded in <a href="manifest.json">manifest.json</a>. The Arduino sketch, build-step source, STLs and Three.js components are retained unchanged in the curated archives. This page adds layout, warnings and source-review notes only.</p>
+<p>The supplied 17-second portrait video is a visualization from <code>public/product/luna-portrait.mp4</code>, not a recording of a physical build. There is no supplied Blender scene or process for reproducing that film. The Three.js scene is a separate interactive visualization.</p>
+<p>The current Luxobench preview is a separate 3D model and animation by GPT-6 Astra, based on Grok's final build files. See the <a href="https://github.com/pronounced-kyle/luxobench-benchmark/tree/main/models/grok-4.6/astra-render">credited Blender render package</a>; missing mounting details are visual approximations. The original Grok video remains in the original build archive.</p>
+</main></body></html>

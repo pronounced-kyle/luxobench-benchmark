@@ -1,0 +1,19 @@
+id,part,role,retailer,quantity_packs,pack_price_usd,line_total_usd,url,price_date,tax_shipping_included
+1,"Waveshare 2"" LCD Module, 320×240 IPS, ST7789, SPI (cable included)",Face,Amazon,1,18.99,18.99,https://www.amazon.com/dp/B081NBBRWS,2026-09-11,no
+2,"Deegoo-FPV MG996R metal-gear servo, 4-pack (2 used + 2 spares)",Pan + tilt,Amazon,1,17.29,17.29,https://www.amazon.com/dp/B07MFK266B,2026-09-11,no
+3,"elechawk aluminium pan/tilt bracket set with bearings, 2 sets",Gimbal + foot plate,Amazon,1,13.99,13.99,https://www.amazon.com/dp/B07PQ12TXS,2026-09-11,no
+4,HiLetgo PCA9685 16-ch I2C servo driver,"Jitter-free servo PWM, servo power rail",Amazon,1,8.99,8.99,https://www.amazon.com/dp/B01D1D0CX2,2026-09-11,no
+5,"16-LED WS2812B ring, 2-pack (JST leads)","Underlight, 32 LEDs",Amazon,1,12.99,12.99,https://www.amazon.com/dp/B08PCP6RY7,2026-09-11,no
+6,"Hammond 1591DSBK ABS box 150×80×46 mm, black",Head,Amazon,1,10.04,10.04,https://www.amazon.com/dp/B0195V3YMA,2026-09-11,no
+7,"Gator GFW-MIC-0501 desktop mic stand, 149 mm cast-iron base, 241–368 mm post",Base + arm,Amazon,1,15.99,15.99,https://www.amazon.com/dp/B08VC446S3,2026-09-11,no
+8,"Frienda 5/8""-27 → 1/4""-20 adapters, 4-pack",Stand → gimbal,Amazon,1,6.99,6.99,https://www.amazon.com/dp/B095CG8F9M,2026-09-11,no
+9,"1/4""-20 stainless nylon-insert lock nuts, 50",Gimbal foot,Amazon,1,6.26,6.26,https://www.amazon.com/dp/B078NMHM8Q,2026-09-11,no
+10,"BTF-LIGHTING 5 V 8 A power supply, ETL listed, 5.5×2.1 mm",The one power supply,Amazon,1,25.99,25.99,https://www.amazon.com/dp/B0G4KLQKR9,2026-09-11,no
+11,"5.5×2.1 mm DC jack → screw-terminal adapters, 20-pack",Power inlet,Amazon,1,6.99,6.99,https://www.amazon.com/dp/B0BV65FG84,2026-09-11,no
+12,"WAGO 221 lever nuts, 12-pc assortment",+5 V and GND buses,Amazon,1,12.45,12.45,https://www.amazon.com/dp/B0CJ5QF4Z2,2026-09-11,no
+13,"ELEGOO Dupont jumper wires, 120 (M-M, M-F, F-F)",Signal wiring,Amazon,1,6.98,6.98,https://www.amazon.com/dp/B01EV70C78,2026-09-11,no
+14,"TUOFENG 22 AWG silicone wire, red + black, 20 ft",Power wiring,Amazon,1,5.99,5.99,https://www.amazon.com/dp/B075L5VF6F,2026-09-11,no
+15,"M2/M2.5/M3/M4/M5 pan-head screw + nut assortment, 812 pcs",All fasteners,Amazon,1,9.99,9.99,https://www.amazon.com/dp/B0FG2DQYY7,2026-09-11,no
+16,Arducam 5 MP OV5647 camera for Pi 3/4/5 (15-pin cable included),Camera,Amazon,1,6.99,6.99,https://www.amazon.com/dp/B012V1HEP4,2026-09-11,no
+17,Raspberry Pi 3 Model A+ — 512 MB,Compute,PiShop.us,1,25.00,25.00,https://www.pishop.us/product/raspberry-pi-3-model-a-plus-512mb-ram/,2026-09-11,no
+18,SanDisk 32 GB microSD with Raspberry Pi OS,Storage,PiShop.us,1,19.95,19.95,https://www.pishop.us/product/class-10-microsd-card-with-raspberry-pi-os-bookworm-32gb/,2026-09-11,no

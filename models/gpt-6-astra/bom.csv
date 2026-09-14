@@ -1,0 +1,7 @@
+name,merchant,sku,quantity,unit_price_usd,line_total_usd,url,variant,notes
+2-Axis Pan-Tilt Camera Module,Waveshare,24984,1,109.99,109.99,https://www.waveshare.com/2-axis-pan-tilt-camera-module.htm?sku=24984,US power plug,2 serial bus servos; metal mechanism/base; robot driver board with ESP32 and 5V Pi supply; 0.91in OLED; OV5647 camera; LED; camera/servo/light/USB cables; spacers/fasteners; feet; tools; 12V5A US power adapter
+Raspberry Pi 4 Model B 2GB,PiShop.us,2GB-9003,1,55.0,55.0,https://www.pishop.us/product/raspberry-pi-4-model-b-2gb/,,
+"Aluminum heatsinks for Raspberry Pi 4B, 3-pack",PiShop.us,1723,1,2.95,2.95,https://www.pishop.us/product/aluminum-heatsink-for-raspberry-pi-4b-3-pack/,,
+SanDisk 32GB microSD with Raspberry Pi OS 64-bit,PiShop.us,1337-1,1,19.95,19.95,https://www.pishop.us/product/class-10-microsd-card-with-raspberry-pi-os-bookworm-32gb/,,Re-image with the OS specified in software/README.md for reproducible headless setup.
+USB Micro SD Card Reader - Black,PiShop.us,426,1,2.95,2.95,https://www.pishop.us/product/high-speed-micro-sd-card-reader-maximum-128gb-black/,,
+USB Type-C male to USB 3.0 Type-A female adapter,PiShop.us,CS-PID-202,1,2.95,2.95,https://www.pishop.us/product/usb-type-c-to-usb-3-0-a-female-adapter/,,

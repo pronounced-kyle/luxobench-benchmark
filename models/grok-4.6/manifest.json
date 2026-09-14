@@ -1,0 +1,150 @@
+{
+  "project": "LUNA",
+  "model": "Grok 4.6",
+  "importedOn": "2026-09-13",
+  "sourceRevision": null,
+  "priceDate": null,
+  "sourceNote": "User-supplied Grok workspace. No Git revision or original pricing timestamp supplied. Only allowlisted model deliverables are retained.",
+  "validation": "ZIP integrity, STL record lengths and source byte equality only. No physical, electrical, firmware compile or printability validation.",
+  "sourceFiles": [
+    {
+      "path": "firmware/LUNA/LUNA.ino",
+      "bytes": 9184,
+      "sha256": "830c0b9d58db73ea1cde772ad998c51c2a954b04a8ba627cb821c7c1c29e8662"
+    },
+    {
+      "path": "public/firmware/README.txt",
+      "bytes": 1163,
+      "sha256": "34d9a347a05dc3317cde5484d41ca2e725a37f4cf2a219d0a59f6031150ca001"
+    },
+    {
+      "path": "public/prints/luna-body.zip",
+      "bytes": 17478,
+      "sha256": "74e0cbc296684240f0b6e94e9e49f731455ad4fb38c6b46650f6dd12b89d73c4"
+    },
+    {
+      "path": "public/prints/luna_arm_lower.stl",
+      "bytes": 12284,
+      "sha256": "ca98292a47c719eb242dcddd061141632c4e648e3333d85e1eab652698671b14"
+    },
+    {
+      "path": "public/prints/luna_arm_upper.stl",
+      "bytes": 9884,
+      "sha256": "94119b3c84f883d69cac4ee906310eb9dc4cdf756f0444a32f179861b83d5530"
+    },
+    {
+      "path": "public/prints/luna_base.stl",
+      "bytes": 48684,
+      "sha256": "cb7758182a084abbaecade57b631a7af321455623c4c3b180b8219e7caf3c6ee"
+    },
+    {
+      "path": "public/prints/luna_bezel.stl",
+      "bytes": 3684,
+      "sha256": "b302f13062c3417161c5f01857a6dbba7afc1bc963076b1b626fabfb0631fdb9"
+    },
+    {
+      "path": "public/prints/luna_elbow_drum.stl",
+      "bytes": 10484,
+      "sha256": "c791a8b0c267c3cb2f241eb747ad8cae871099dbb59f6da6d362b8d2598c54b1"
+    },
+    {
+      "path": "public/prints/luna_head_back.stl",
+      "bytes": 16484,
+      "sha256": "2caded2406b59991c07078b510be237ac5ba7b6e8bfea371b13786e5cc91fa3c"
+    },
+    {
+      "path": "public/prints/luna_head_front.stl",
+      "bytes": 12884,
+      "sha256": "a89775019dbc355b31be3dd815fa916ea4f3d55f729b3770e2b08cc97a6c87d7"
+    },
+    {
+      "path": "public/product/luna-happy.jpg",
+      "bytes": 53941,
+      "sha256": "b83b6e97149ef74ee5ef37960d0f8340dbad24e68bd69074cc86065e4114e176"
+    },
+    {
+      "path": "public/product/luna-hero.jpg",
+      "bytes": 56540,
+      "sha256": "f84249a22bb471eb06f8912db800c639b124b8a886e0754454610fb406bfb2fb"
+    },
+    {
+      "path": "public/product/luna-portrait.jpg",
+      "bytes": 75121,
+      "sha256": "6d686aa05911c0b3a00b5ae49fd581b9a9cbe3f3a895239c11d40ed8cf34ca1f"
+    },
+    {
+      "path": "public/product/luna-portrait.mp4",
+      "bytes": 5990678,
+      "sha256": "a70c892751e922e595b3b2d9ca247f68c0cecb1932befc278aa176189e625871"
+    },
+    {
+      "path": "public/product/luna-sleep.jpg",
+      "bytes": 57336,
+      "sha256": "b9879219573aa1642d06c79e510304ba7fa7180530a476d031eb59e2f21c25f3"
+    },
+    {
+      "path": "public/product/luna-surprise.jpg",
+      "bytes": 55040,
+      "sha256": "10528eb59134b47ccfcc3cc2dd5ecb76e743a2f4f9133dee045ae993a824f83d"
+    },
+    {
+      "path": "scripts/generate_stls.py",
+      "bytes": 6394,
+      "sha256": "04f3a0bce7568df340e19d44a92377222d7ff003920581ba6d0b1d450315fed0"
+    },
+    {
+      "path": "src/components/lamp-viewer.tsx",
+      "bytes": 6188,
+      "sha256": "2f263ea0d1ccb95e8eec23045558757756010cf9e07fe6b0a56e88220977d3d2"
+    },
+    {
+      "path": "src/components/oled-face.tsx",
+      "bytes": 3367,
+      "sha256": "6d134c1cdc5cf0e0f624cd7f08abc99479d56fe1982963b254e85c1aa0275af3"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "bytes": 1203,
+      "sha256": "d2edd937d879bfc933a709f1a727762574d00ca84c91d9c6908bf9b21263d551"
+    },
+    {
+      "path": "src/lib/build-steps.ts",
+      "bytes": 7543,
+      "sha256": "c14c8c6bf51acc3225dd28d1d8d6f8f7df877572847c82e5e541f4a1ec71b95e"
+    },
+    {
+      "path": "src/lib/cn.ts",
+      "bytes": 169,
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    {
+      "path": "src/lib/lamp-scene.ts",
+      "bytes": 9102,
+      "sha256": "430077f44a4149ff0c1a4b0e277e45e6e5a463058ac63592b248e35dee8743e5"
+    },
+    {
+      "path": "src/routes/build.tsx",
+      "bytes": 4064,
+      "sha256": "50ffe765bb3d08dee097946e7d9740755a0a03621814da0676126b7e577f6b2f"
+    },
+    {
+      "path": "src/routes/firmware.tsx",
+      "bytes": 3933,
+      "sha256": "892cc547e5f57494fe730cb1e53bccbde88612139def4aaf25e2f95e9e469281"
+    },
+    {
+      "path": "src/routes/prints.tsx",
+      "bytes": 3150,
+      "sha256": "5a3777e1b4294425afe3412b8788687420242496886c8154c617191552c1bc10"
+    }
+  ],
+  "bomSourceSha256": "ad8275b101515d821e8f926362f732e2b0232a71ffd631b69434d28e0596beb5",
+  "excluded": [
+    "Original reference attachments",
+    "Platform/auth/connector code",
+    "Environment and session files",
+    "Affiliate checkout helper",
+    "Screenshots and browser logs",
+    ".grok and deployment metadata"
+  ]
+}

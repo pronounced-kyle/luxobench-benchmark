@@ -1,0 +1,183 @@
+{
+  "model": "Grok 4.6",
+  "project": "LUNA",
+  "importedOn": "2026-09-13",
+  "priceDate": null,
+  "currency": "USD",
+  "total": 166.85,
+  "amazonSubtotal": 130.85,
+  "printedBodyEstimate": 34.0,
+  "householdBallastValue": 2.0,
+  "includesTaxAndShipping": false,
+  "priceNote": "Undated estimates from the supplied model output, imported September 13, 2026. The displayed total sums line prices, not price times quantity. Supplier prices, stock and delivery have not been independently verified.",
+  "leadTime": "Source estimate: Amazon components 2 days; printed body 3–8 days. Allow 3–8 days overall, subject to the print service, shipping and destination.",
+  "assemblyTime": "Source estimate: about 4 hours after prints arrive.",
+  "status": "Unbuilt and untested model output",
+  "parts": [
+    {
+      "id": "xiao",
+      "name": "Seeed XIAO ESP32-S3 Sense",
+      "detail": "Brain, Wi-Fi, microphone, and OV2640 camera on one board. Lives in the head so the lens sits where the concept camera does.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 23.99,
+      "url": "https://www.amazon.com/dp/B0C69FFVHH",
+      "category": "Brain",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "oled",
+      "name": "2.42\" SSD1309 OLED, white, 128×64, I2C",
+      "detail": "Wide black-and-white face, same proportions as the concept. White pixels on black match the render exactly.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 15.99,
+      "url": "https://www.amazon.com/dp/B0B2R57SCJ",
+      "category": "Face",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "servos",
+      "name": "MG996R metal-gear servos, 2-pack",
+      "detail": "Yaw in the base and lean at the shoulder. Metal gears hold a 3D-printed head without stripping.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 13.98,
+      "url": "https://www.amazon.com/dp/B09JWK494C",
+      "category": "Motion",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "leds",
+      "name": "WS2812B 8-LED ring",
+      "detail": "Task light under the head. Firmware drives warm white; RGB is there if you want mood color later.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 6.99,
+      "url": "https://www.amazon.com/dp/B0BYD57BHB",
+      "category": "Light",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "psu",
+      "name": "5V 3A USB-C supply with switch cable",
+      "detail": "Powers the board, camera, OLED, LEDs, and both servos. The in-line switch is LUNA’s power button until you add a panel switch.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 12.99,
+      "url": "https://www.amazon.com/dp/B0C141NVDH",
+      "category": "Power",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "panel",
+      "name": "USB-C panel-mount extension, 30 cm",
+      "detail": "Brings charging/data to the back of the base so you are not opening the shell to flash firmware.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 11.98,
+      "url": "https://www.amazon.com/dp/B0FQNPK1SQ",
+      "category": "Power",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "wires",
+      "name": "ELEGOO 120-piece jumper wire kit",
+      "detail": "Male-female for the first breadboard bring-up; female-female for the final harness up the arm.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 6.98,
+      "url": "https://www.amazon.com/dp/B01EV70C78",
+      "category": "Wiring",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "proto",
+      "name": "Double-sided prototype PCBs, 5-pack",
+      "detail": "Solder the 5V servo rail, capacitor, and a 6-pin head harness so it is not a rat’s nest.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 7.49,
+      "url": "https://www.amazon.com/dp/B072Z7Y19F",
+      "category": "Wiring",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "caps",
+      "name": "470 µF 16V electrolytic capacitors, 10-pack",
+      "detail": "One across the 5V servo rail stops brownouts when both motors start. The rest are spares.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 6.49,
+      "url": "https://www.amazon.com/dp/B07LF3S94T",
+      "category": "Wiring",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "screws",
+      "name": "M3 nylon screw / nut assortment",
+      "detail": "Arm pivots, head clamshell, and board standoffs. Nylon will not short the protoboard.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 10.99,
+      "url": "https://www.amazon.com/dp/B06XVSPWBW",
+      "category": "Hardware",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "feet",
+      "name": "Self-adhesive rubber bumper feet",
+      "detail": "Stops the 144 mm base from sliding when the yaw servo kicks. Matches the CAD rubber foot.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 5.99,
+      "url": "https://www.amazon.com/dp/B07PP1Q9V8",
+      "category": "Hardware",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "heatshrink",
+      "name": "Heat-shrink tubing assortment",
+      "detail": "Insulates the servo splices and the LED ring leads inside the head.",
+      "vendor": "Amazon",
+      "quantity": 1,
+      "line_price_usd": 6.99,
+      "url": "https://www.amazon.com/dp/B07GK6FZY8",
+      "category": "Wiring",
+      "source_lead_estimate": "2-day Prime"
+    },
+    {
+      "id": "prints",
+      "name": "3D-printed body kit (white PLA)",
+      "detail": "Base, parallelogram arms, elbow drums, and the two-piece head. Download STLs here; order from JLCPCB 3D or a library printer.",
+      "vendor": "Print service",
+      "quantity": 1,
+      "line_price_usd": 34.0,
+      "url": "https://jlc3dp.com/",
+      "category": "Body",
+      "source_lead_estimate": "3–8 days"
+    },
+    {
+      "id": "bands",
+      "name": "Office rubber bands, #64",
+      "detail": "Stand-in for the CAD extension springs. Two bands per side counterbalance the head. You probably already have these.",
+      "vendor": "Household",
+      "quantity": 8,
+      "line_price_usd": 0,
+      "url": "https://github.com/pronounced-kyle/luxobench-benchmark/blob/main/models/grok-4.6/README.md#household-parts",
+      "category": "Hardware",
+      "source_lead_estimate": "On hand"
+    },
+    {
+      "id": "ballast",
+      "name": "Eight US quarters or M8 washers",
+      "detail": "The CAD has a dedicated ballast ring. Drop coins in the base pocket so yaw does not walk the lamp.",
+      "vendor": "Household",
+      "quantity": 8,
+      "line_price_usd": 2.0,
+      "url": "https://github.com/pronounced-kyle/luxobench-benchmark/blob/main/models/grok-4.6/README.md#household-parts",
+      "category": "Hardware",
+      "source_lead_estimate": "On hand"
+    }
+  ]
+}
