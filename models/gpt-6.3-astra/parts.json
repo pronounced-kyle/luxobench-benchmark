@@ -1,0 +1,118 @@
+{
+  "project": "Luma",
+  "model": "Codex / GPT-6.3 Astra",
+  "snapshot_date": "2026-12-16",
+  "currency": "USD",
+  "parts_subtotal": 157.16,
+  "excluded_costs": [
+    "Shipping",
+    "Tax",
+    "Import charges"
+  ],
+  "destination_assumption": "United States, US wall charger",
+  "lead_time": "1–2 weeks with express shipping (planning estimate)",
+  "assembly_time": "30–45 minutes plus charging and adhesive cure time",
+  "status": "Unassembled and untested build proposal",
+  "price_note": "US price snapshot with Amazon substitutions. Check variant, stock and current price.",
+  "items": [
+    {
+      "name": "M5StackChan AI Desktop Robot",
+      "merchant": "M5Stack",
+      "sku": "K151",
+      "quantity": 1,
+      "unit_price_usd": 99.0,
+      "line_total_usd": 99.0,
+      "url": "https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot?variant=47729185456385",
+      "variant": "",
+      "notes": "Guide A — Complete unit with CoreS3 and base"
+    },
+    {
+      "name": "Flashlight Unit",
+      "merchant": "M5Stack",
+      "sku": "U152",
+      "quantity": 1,
+      "unit_price_usd": 2.95,
+      "line_total_usd": 2.95,
+      "url": "https://shop.m5stack.com/products/flashlight-unit?variant=43504183574785",
+      "variant": "",
+      "notes": "Guide B — Set internal switch to TORCH"
+    },
+    {
+      "name": "50 cm unbuckled Grove cable 2 pack",
+      "merchant": "M5Stack",
+      "sku": "A034-C",
+      "quantity": 1,
+      "unit_price_usd": 1.95,
+      "line_total_usd": 1.95,
+      "url": "https://shop.m5stack.com/products/4pin-buckled-grove-cable?variant=32050970624090",
+      "variant": "",
+      "notes": "Guide C — Use one 50 cm lead and save the spare"
+    },
+    {
+      "name": "Repair Kit for Stackchan",
+      "merchant": "M5Stack",
+      "sku": "A181",
+      "quantity": 1,
+      "unit_price_usd": 2.95,
+      "line_total_usd": 2.95,
+      "url": "https://shop.m5stack.com/products/repair-kit-for-stackchan?variant=49231308062977",
+      "variant": "",
+      "notes": "Guide D — 1.5 mm hex key for LED housing"
+    },
+    {
+      "name": "QWORK clear 4 × 4 × 4 in acrylic risers, 8 pack",
+      "merchant": "Amazon",
+      "sku": "B0DFP2WQLH",
+      "quantity": 1,
+      "unit_price_usd": 18.47,
+      "line_total_usd": 18.47,
+      "url": "https://www.amazon.com/dp/B0DFP2WQLH",
+      "variant": "",
+      "notes": "Guide E — Use one inverted U and set the other seven aside"
+    },
+    {
+      "name": "Scotch 111 indoor double-sided 1 in mounting squares, 16 pack",
+      "merchant": "Amazon",
+      "sku": "B0002V28ES",
+      "quantity": 1,
+      "unit_price_usd": 4.08,
+      "line_total_usd": 4.08,
+      "url": "https://www.amazon.com/dp/B0002V28ES",
+      "variant": "",
+      "notes": "Guide F — Cut two light pads and eight locating stops"
+    },
+    {
+      "name": "OHill black adhesive cable clips, 16 pack",
+      "merchant": "Amazon",
+      "sku": "B071FXZBMV",
+      "quantity": 1,
+      "unit_price_usd": 6.99,
+      "line_total_usd": 6.99,
+      "url": "https://www.amazon.com/dp/B071FXZBMV",
+      "variant": "",
+      "notes": "Guide G — Pick three single-slot clips to route the two cables"
+    },
+    {
+      "name": "Amazon Basics 20 W USB-C Nano GaN wall charger, white",
+      "merchant": "Amazon",
+      "sku": "B0DBPRTG9H",
+      "quantity": 1,
+      "unit_price_usd": 10.39,
+      "line_total_usd": 10.39,
+      "url": "https://www.amazon.com/dp/B0DBPRTG9H",
+      "variant": "",
+      "notes": "Guide H — US wall supply for the base via cable I"
+    },
+    {
+      "name": "Amazon Basics 6 ft USB-C to USB-C data and power cable, white",
+      "merchant": "Amazon",
+      "sku": "B01GGKZ2SC",
+      "quantity": 1,
+      "unit_price_usd": 10.38,
+      "line_total_usd": 10.38,
+      "url": "https://www.amazon.com/dp/B01GGKZ2SC",
+      "variant": "",
+      "notes": "Guide I — Connect the base to a Mac for programming or H for daily use"
+    }
+  ]
+}

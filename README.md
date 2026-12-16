@@ -21,10 +21,13 @@ working software. Explore the comparison at [luxobench.com](https://luxobench.co
 | [Fable 5.1](models/fable-5.1/README.md) | Luma | $231.86 | 2–5 days | [Build package](models/fable-5.1/all-files.zip) |
 | [GPT-6 Astra](models/gpt-6-astra/README.md) | Luma Mini | $193.79 | 1–3 weeks | [Build package](models/gpt-6-astra/all-files.zip) |
 | [Grok 4.6](models/grok-4.6/README.md) | LUNA | $166.85 | 3–8 days | [Build package](models/grok-4.6/all-files.zip) |
+| [GPT-6.3 Astra](models/gpt-6.3-astra/README.md) | Luma | $157.16 | 1–2 weeks | [Build package](models/gpt-6.3-astra/all-files.zip) |
 
-Estimates exclude tax, shipping, and import charges. Fable and GPT figures are
-September 11, 2026 snapshots; Grok's undated source estimates were imported
-September 13, 2026. These are model proposals, not verified retailer quotes.
+Estimates exclude tax, shipping, and import charges. Fable 5.1 and GPT-6 Astra
+prices are from September 11, 2026. Grok's undated estimates were imported
+September 13, 2026. GPT-6.3 Astra uses the December 16, 2026 parts list with
+Amazon substitutions. Both Astra delivery estimates assume US express shipping.
+Check current prices and availability with the retailers.
 No physical build has been validated or scored. The previews are generated animations.
 
 ## Grading rubric
@@ -41,6 +44,8 @@ No physical build has been validated or scored. The previews are generated anima
 The [original prompt](prompt/README.md) preserves the exact criteria and requirements.
 The concept CAD is a starting reference, not fabrication CAD for the final builds.
 Each model folder documents its deliverables and known source limitations.
+GPT-6.3 Astra received the concept video without the CAD file. See its
+[submission notes](models/gpt-6.3-astra/README.md) for the prompt and sourcing differences.
 
 ## Attribution and files
 

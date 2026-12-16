@@ -11,12 +11,20 @@
       "sha256": "2bdfdb216230559f36faf46907142b8afd478401150f810e1ddaf9a4fdcc656c"
     },
     "LICENSES.md": {
-      "bytes": 1288,
-      "sha256": "9df25a6977991a6a7b5c25610dd8023aa60b0d14d26647a2581c1a18075c88f6"
+      "bytes": 1563,
+      "sha256": "ba86d1d73f1fda8da4819bb317b09ea79117839797522a90259d3df6f89650ed"
     },
     "README.md": {
-      "bytes": 2928,
-      "sha256": "873e949cd37c5bc129abe2fbd6c8fda70a6685be1cdbc7fd8e6c2a3f83ea78c4"
+      "bytes": 3365,
+      "sha256": "869eca17ccbbe3caf1ac9f4e9d4dc5649151e3d59b9a56b142508b6f80485f02"
+    },
+    "media/astra63-poster.jpg": {
+      "bytes": 149736,
+      "sha256": "83dcbf776c78274217c02459d54ba71e1c05d0431b2995a1f1984cc4cc6fad16"
+    },
+    "media/astra63.mp4": {
+      "bytes": 3001616,
+      "sha256": "83e76f03706aff478e0b9ecb60f02d6988d4efa6c432ef3dd7c107cb66907878"
     },
     "media/claude-poster.jpg": {
       "bytes": 36436,
@@ -117,6 +125,42 @@
     "models/gpt-6-astra/software.zip": {
       "bytes": 31578,
       "sha256": "ff9ab313ac1449fd5e47685d2cddce68fe5c28c8e4e491bc3cae14249807fdd8"
+    },
+    "models/gpt-6.3-astra/README.md": {
+      "bytes": 4691,
+      "sha256": "a0b0cbb505867fe20b4ea5e3814a33ccc67d68fdc4829cc6ba0b3bc2371610cd"
+    },
+    "models/gpt-6.3-astra/all-files.zip": {
+      "bytes": 25389497,
+      "sha256": "d19ddc67f7fa79699b3d464b2ffdb2667368c3780145cbc06fe0e194c5de6b15"
+    },
+    "models/gpt-6.3-astra/bom.csv": {
+      "bytes": 1751,
+      "sha256": "bd5c37bd65044971c01dafe0366ff12383f73ff216c5612c5ca2c5334cbe0437"
+    },
+    "models/gpt-6.3-astra/build-guide.pdf": {
+      "bytes": 149630,
+      "sha256": "e4f6dce12cd57b7b5dce33ac7c005752024139cf3dbaa82ba9feda7dab0264e1"
+    },
+    "models/gpt-6.3-astra/manifest.json": {
+      "bytes": 1017,
+      "sha256": "9b2a5e01e26e2dfd73892172b32fbddc5f5121ecf44f04604c7c20dc9c37b996"
+    },
+    "models/gpt-6.3-astra/parts.json": {
+      "bytes": 3969,
+      "sha256": "b1e3d6ff04c702d233e9e5090da9e5d266f5d1ea837ec903c63d07950833e3cd"
+    },
+    "models/gpt-6.3-astra/render-source.zip": {
+      "bytes": 1115740,
+      "sha256": "e42c9fbca03bfdd0e46b94e4212faed03c6dd5936b9de02d4540b14ee9237996"
+    },
+    "models/gpt-6.3-astra/scene.blend": {
+      "bytes": 6870401,
+      "sha256": "0c9b367e05f43537c29551c905c0eb9640f557cbb55925996ab8a0c07441215b"
+    },
+    "models/gpt-6.3-astra/software.zip": {
+      "bytes": 11800332,
+      "sha256": "58c398eac73a5206d35f543399f83f7136afcb42195abbd304c5a8087e800fdf"
     },
     "models/grok-4.6/README.md": {
       "bytes": 6701,
