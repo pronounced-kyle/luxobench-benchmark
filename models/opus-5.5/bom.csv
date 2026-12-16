@@ -1,0 +1,13 @@
+id,part,role,retailer,quantity_packs,pack_price_usd,line_total_usd,url,price_date,tax_shipping_included
+1,"Feetech STS3215 7.4 V 19.5 kg·cm bus servo (C001, 1:345) — base, shoulder, elbow","Base yaw, shoulder, elbow",Amazon,3,25.90,77.70,https://www.amazon.com/dp/B0FKH518LC,2026-12-16,no
+2,Waveshare SC09 2.3 kg bus servo — head pitch & roll,Head pitch + roll,Amazon,2,15.99,31.98,https://www.amazon.com/dp/B0C3QGLGB8,2026-12-16,no
+3,"Waveshare 2.42″ OLED 128×64, SSD1309, white",Face,Amazon,1,19.19,19.19,https://www.amazon.com/dp/B0CM3RHMGP,2026-12-16,no
+4,"OV2640 camera, 24-pin 0.5 mm FPC, 75 mm flex, 68°",Camera,Amazon,1,14.79,14.79,https://www.amazon.com/dp/B0BY4M6NBG,2026-12-16,no
+5,Raspberry Pi 15 W USB-C power supply (5.1 V 3 A),The one power supply,Amazon,1,15.99,15.99,https://www.amazon.com/dp/B07W8XHMJZ,2026-12-16,no
+6,Anker USB-C ↔ USB-C cable (2-pack),Firmware install cable,Amazon,1,7.99,7.99,https://www.amazon.com/dp/B0BPC6TTNX,2026-12-16,no
+7,M2 self-tapping screw kit (4–20 mm),Printed-part screws,Amazon,1,8.99,8.99,https://www.amazon.com/dp/B0HK35Q64H,2026-12-16,no
+8,M3 × 6 pan-head machine screws (60),Servo horns + neck pivot,Amazon,1,5.29,5.29,https://www.amazon.com/dp/B012TE12CY,2026-12-16,no
+9,"LUMA Core PCB, 4-layer 76×38 mm, 5 boards (2 get assembled; 3 are spares)",Circuit board,JLCPCB,1,13.10,13.10,https://cart.jlcpcb.com/quote,2026-12-16,no
+10,"LUMA Core standard PCBA, top side, 2 boards (head controller + base power injector)",Head + base electronics,JLCPCB,1,107.98,107.98,https://cart.jlcpcb.com/quote,2026-12-16,no
+11,"10 printed parts, 11 pieces: white 9600 resin, neck yoke in MJF PA12 nylon",Body,JLC3DP,1,21.17,21.17,https://jlc3dp.com/3d-printing-quote,2026-12-16,no
+12,"Light diffuser, translucent 8001 resin",Light,JLC3DP,1,0.85,0.85,https://jlc3dp.com/3d-printing-quote,2026-12-16,no

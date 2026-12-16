@@ -11,12 +11,12 @@
       "sha256": "2bdfdb216230559f36faf46907142b8afd478401150f810e1ddaf9a4fdcc656c"
     },
     "LICENSES.md": {
-      "bytes": 1563,
-      "sha256": "ba86d1d73f1fda8da4819bb317b09ea79117839797522a90259d3df6f89650ed"
+      "bytes": 1934,
+      "sha256": "7c4c7f059ba3765779b78939563bec4bccde557365ebef764e2ed2b62e942cfe"
     },
     "README.md": {
-      "bytes": 3365,
-      "sha256": "869eca17ccbbe3caf1ac9f4e9d4dc5649151e3d59b9a56b142508b6f80485f02"
+      "bytes": 3692,
+      "sha256": "d707362292d53f7066d55bfc59b0372d3d1cefada1ae7e6052065a75d1576b67"
     },
     "media/astra63-poster.jpg": {
       "bytes": 149736,
@@ -57,6 +57,14 @@
     "media/grok.mp4": {
       "bytes": 5990679,
       "sha256": "ca5448266066f9b3be243803d44b8e8b6482b084e64feac37991334ae5cc4120"
+    },
+    "media/opus-poster.jpg": {
+      "bytes": 21002,
+      "sha256": "a09a2defe67804ae22cce8492d06d1ec2e9d25da53362c0177623686ca0097b4"
+    },
+    "media/opus.mp4": {
+      "bytes": 827568,
+      "sha256": "ce826368eec1ba19847d1c8926fa5e424a306a83c5894241d4d2f69fc6f6ae0e"
     },
     "models/fable-5.1/LICENSE-YuNet.txt": {
       "bytes": 1085,
@@ -257,6 +265,38 @@
     "models/grok-4.6/software.zip": {
       "bytes": 12860,
       "sha256": "86f78fd24e08a71effedbe2caa89d66b02679ee4de292bddf7be43af57c7a826"
+    },
+    "models/opus-5.5/README.md": {
+      "bytes": 7302,
+      "sha256": "87d0951944b71662b5627e0a9bd7a35da22284256d71c089912813a1cae4d9b0"
+    },
+    "models/opus-5.5/all-files.zip": {
+      "bytes": 13289012,
+      "sha256": "51d8bfd7f98b33c42cfe5c9c5065c58e1c6cbaeac728c35fc5b99d3e5d83d0f9"
+    },
+    "models/opus-5.5/bom.csv": {
+      "bytes": 1868,
+      "sha256": "2e3622c4582138993fd21252cfb5462d20d2b8c10314798c05ee88964e0077a2"
+    },
+    "models/opus-5.5/build-guide.html": {
+      "bytes": 765277,
+      "sha256": "e9806c707fc7038f093f1ee0456007f712e38b34ac360af471bc8c894ae2314e"
+    },
+    "models/opus-5.5/hardware.zip": {
+      "bytes": 3152451,
+      "sha256": "aca6856a479500b0e7dca1adfb1133cdfa430012a5e8a2326f8b243155c4efb5"
+    },
+    "models/opus-5.5/parts.json": {
+      "bytes": 6289,
+      "sha256": "c18bfb807478b8a6c0ae6bd3a38c2594152d5695d8033ebb59e81ea1d394b935"
+    },
+    "models/opus-5.5/render-source.zip": {
+      "bytes": 6476624,
+      "sha256": "1f533f617d8656cb999161e829519a367afad9b15783b30cefb096f01c8600d5"
+    },
+    "models/opus-5.5/software.zip": {
+      "bytes": 1029939,
+      "sha256": "1f5621d00e806a21ebbe46ee9ad295416c2c2f3f0a6f93e7133d5cbbfdaac855"
     },
     "prompt/README.md": {
       "bytes": 2217,

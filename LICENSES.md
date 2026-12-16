@@ -22,6 +22,11 @@ engineering documents, models, or renders.
   archives include notices for M5Stack, MicroPython and ESP-IDF in
   `Luma/tools/vendor/`. The offline viewer in the full build includes the
   Three.js MIT license in `Luma/preview/index.html`.
+- **Opus 5.5 / LUMA:** the supplied source does not specify a license for its
+  firmware, hardware design, documentation or render. ESP-IDF and the components
+  listed in `firmware/dependencies.lock` retain their own licenses; the merged
+  firmware image contains code from them. Supplier 3D models are not included;
+  geometry derived from them keeps its owners' terms.
 
 Read each model's README and the included notices before redistributing or reusing
 material. Model names and marks belong to their respective owners.
