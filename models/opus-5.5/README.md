@@ -75,9 +75,8 @@ script, timeline, the desktop harness that renders the firmware's own face code
 into textures, and the CAD meshes the scene imports. `docs/video/README.md` gives
 the render steps. Use `blender` from your installation if the example path differs.
 
-No saved `.blend` file is supplied; the Blender script builds the scene. The
-shared four-axis STEP concept and reference video are in the
-[benchmark prompt package](../../prompt/README.md); they are not this design's CAD.
+The Blender script builds the scene. The
+[benchmark prompt package](../../prompt/README.md) includes the concept video.
 
 Firmware build output and downloaded ESP-IDF components are omitted; the component
 manager restores them from `firmware/dependencies.lock`. Routing intermediates, CAD
@@ -85,21 +84,18 @@ exports for other poses, render frames and supplier 3D models are also omitted.
 
 ## Session notes
 
-This entry comes from a Claude Code session whose prompt differed from the
-[benchmark prompt](../../prompt/README.md) in three ways: it supplied the concept
-video without the STEP model, it asked for a custom circuit board rather than a
-Raspberry Pi where practical, and it asked for detailed, IKEA-style illustrated
-instructions. The deliverables, scoring criteria and firm requirements were the
-same. Later in the same session, per-item Amazon links replaced a one-click cart
-link that required sign-in, and the preview video was made on request.
+The Claude Code session used the concept video and requested a custom board
+where practical, along with detailed illustrated instructions. Later in the
+session, individual Amazon links replaced a cart link that required sign-in.
+The preview video was made on request.
 
 ## Known source limitations
 
 - No board has been fabricated and the firmware has not run on hardware. It builds
   with ESP-IDF 5.5.7 with no errors or warnings. On first boot, the setup wizard
   assigns servo IDs and measures servo directions and the camera and screen orientation.
-- The $325.02 parts estimate is above the prompt's target of about $250. The five
-  servos ($109.68) and JLCPCB's one-time assembly fees are more than half of it.
+- The five servos ($109.68) and JLCPCB's one-time assembly fees account for
+  more than half of the $325.02 parts estimate.
 - `hardware/mech/luma_cad.py` imports Waveshare's ST3215 servo and 2.42-inch OLED
   STEP models from `hardware/mech/ref/`, and the KiCad footprints reference LCSC
   component models in `hardware/pcb/lib/luma.3dshapes/`. These supplier files are not

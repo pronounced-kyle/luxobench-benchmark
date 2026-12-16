@@ -56,11 +56,10 @@ calibration and known limitations before assembling or powering a build.
 to regenerate them. Documentation in that archive explains the original render
 workflow. Use `blender` from your installation if the example macOS path differs.
 
-No saved `.blend` file is supplied by this source. The Blender script creates the
-scene; its `--save` option saves a `.blend` while running the render. The shared
-four-axis STEP concept is available separately on Luxobench; it is not CAD for
-this final two-axis design and is not included in these build archives.
-The `hardware/CONCEPT-DIMENSIONS.md` source compares the build with that concept.
+The Blender script creates the scene. Use its `--save` option to save a
+`.blend` file during rendering. The full archive includes
+`hardware/CONCEPT-DIMENSIONS.md`, which compares this two-axis design with
+the original four-axis concept.
 
 Generated output frames, virtual environments, caches and local render logs are
 omitted. All 240 small face-texture frames are included for scene regeneration.

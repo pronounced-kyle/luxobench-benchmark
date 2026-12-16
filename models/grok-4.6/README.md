@@ -60,8 +60,7 @@ The 17-second 720 × 1080 product film is copied from `public/product/luna-portr
 in the supplied output. It is a design visualization, not footage of working hardware.
 No Blender file or video-generation workflow was supplied. The Three.js scene is a
 separate interactive visualization; it is not claimed to reproduce that film.
-The shared input STEP model and reference video remain in the benchmark's separate
-[prompt package](../../prompt/README.md) and are not presented as Grok's manufacturing output.
+The [prompt package](../../prompt/README.md) includes the concept video.
 
 ## Known source limitations
 

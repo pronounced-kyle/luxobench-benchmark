@@ -15,8 +15,8 @@
       "sha256": "7c4c7f059ba3765779b78939563bec4bccde557365ebef764e2ed2b62e942cfe"
     },
     "README.md": {
-      "bytes": 3830,
-      "sha256": "9e3c6d9479c582bd8a711f6ed791214e4f0a442dba89e25f1fca801a907f4cfa"
+      "bytes": 3642,
+      "sha256": "a43abe542bc1df81ed038ee73ca4fcca66dfebe2e36bed4edcc94601564cff68"
     },
     "media/astra63-poster.jpg": {
       "bytes": 149736,
@@ -71,12 +71,12 @@
       "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958"
     },
     "models/fable-5.1/README.md": {
-      "bytes": 4451,
-      "sha256": "7d74a86752fdbc8eaf3cc1f010ac244bf4e8ce949055870c2cdbb33cc96352fc"
+      "bytes": 4292,
+      "sha256": "93591e50e473d18c955d70add91199f9c6b491549f0e20c077afad5ca581783f"
     },
     "models/fable-5.1/all-files.zip": {
-      "bytes": 1583983,
-      "sha256": "a540fdd63c02990382fde86b6e41ceb9ad57cf6b37d5eb1884ae71037707dc98"
+      "bytes": 1583378,
+      "sha256": "a1120a5e73f1f8a0d7e55e24d4b8e85ed0e3f65105cbabe259916fa6f5289296"
     },
     "models/fable-5.1/bom.csv": {
       "bytes": 2769,
@@ -91,12 +91,12 @@
       "sha256": "33d255f8c73af4ede7be11e6a05aae59931d73aa98a20ee1a13d6d316f04ad10"
     },
     "models/fable-5.1/render-source.zip": {
-      "bytes": 601704,
-      "sha256": "6f10b953dacc0814fa1d40df02029f623db5d05cedd412357d1770d6db97aa00"
+      "bytes": 601183,
+      "sha256": "e3de69d3139576903942004ef64487210ed9b1d8cfd7effd6364b070487beefa"
     },
     "models/fable-5.1/software.zip": {
-      "bytes": 256501,
-      "sha256": "8a72e885aa65d29b886330a4f66a31e0ee9519c0b3748281be458dfa16f5e4e6"
+      "bytes": 256216,
+      "sha256": "014e40f049557df7c056ada8a7e62ba448fe13835c415dfee8eb4ac93ad1916a"
     },
     "models/gpt-6-astra/README.md": {
       "bytes": 3774,
@@ -135,8 +135,8 @@
       "sha256": "ff9ab313ac1449fd5e47685d2cddce68fe5c28c8e4e491bc3cae14249807fdd8"
     },
     "models/gpt-6.3-astra/README.md": {
-      "bytes": 4691,
-      "sha256": "a0b0cbb505867fe20b4ea5e3814a33ccc67d68fdc4829cc6ba0b3bc2371610cd"
+      "bytes": 4548,
+      "sha256": "e5692c05777788f239f25366bec0a7ab27730b7c3760e51978426c1f4e9d5d73"
     },
     "models/gpt-6.3-astra/all-files.zip": {
       "bytes": 25389497,
@@ -152,7 +152,7 @@
     },
     "models/gpt-6.3-astra/manifest.json": {
       "bytes": 1017,
-      "sha256": "9b2a5e01e26e2dfd73892172b32fbddc5f5121ecf44f04604c7c20dc9c37b996"
+      "sha256": "01bfa1b6869ccaf9752a296539e32613f0e0f7ce18d1013b6c80f437838d1121"
     },
     "models/gpt-6.3-astra/parts.json": {
       "bytes": 3969,
@@ -171,12 +171,12 @@
       "sha256": "58c398eac73a5206d35f543399f83f7136afcb42195abbd304c5a8087e800fdf"
     },
     "models/grok-4.6/README.md": {
-      "bytes": 6701,
-      "sha256": "f2b1c2d2e018808964d585a1742e071836756cb97bcd27fb84bb460091cb9c18"
+      "bytes": 6596,
+      "sha256": "6a6ebc0142c9a026586436109a593533d40c9670c343afe611c8b1d5912f4944"
     },
     "models/grok-4.6/all-files.zip": {
-      "bytes": 6353917,
-      "sha256": "ec996ee9b1205b36a27f931a424c0ea5414042863fb805172aebfe134e492b58"
+      "bytes": 6353879,
+      "sha256": "4f9c68a3603f9595303a3ff6210d855bab9c1594defe7d5001a34ea797f29602"
     },
     "models/grok-4.6/astra-render/README.md": {
       "bytes": 4761,
@@ -255,20 +255,20 @@
       "sha256": "cc5898dded4fd7cff9b5c3d25ec8eeac996551c80e4a63725388341b56f0e75b"
     },
     "models/grok-4.6/print-STLs.zip": {
-      "bytes": 28634,
-      "sha256": "200fc3d4ea8c70758cf8c3ed8fcaf868d4c64364f22b6582f9fc0f923bd6d601"
+      "bytes": 28596,
+      "sha256": "17ed33239b2b4ce7123046fadbf6050212eccc6e9ac998038cc5f2ba28d081c1"
     },
     "models/grok-4.6/scene-source.zip": {
-      "bytes": 16564,
-      "sha256": "1006e5b1d6d543eeff44aef552814b39d99bfa2ac2106d9b810c7fa0cf4f6275"
+      "bytes": 16527,
+      "sha256": "92274434c1749151d48158b052992c8fea76ffefcb8bb7d70bd2aeea75e7a92c"
     },
     "models/grok-4.6/software.zip": {
-      "bytes": 12860,
-      "sha256": "86f78fd24e08a71effedbe2caa89d66b02679ee4de292bddf7be43af57c7a826"
+      "bytes": 12824,
+      "sha256": "909c86f4b6d5caac73a6b3d3cddac8af4501b91a91446e35028f59dd8e0c8332"
     },
     "models/opus-5.5/README.md": {
-      "bytes": 7302,
-      "sha256": "87d0951944b71662b5627e0a9bd7a35da22284256d71c089912813a1cae4d9b0"
+      "bytes": 6880,
+      "sha256": "2e9a28fef789d1a887e148758d9d9466d80abc5193eaf66ce9a716f90fbd88e1"
     },
     "models/opus-5.5/all-files.zip": {
       "bytes": 13289012,
@@ -299,20 +299,16 @@
       "sha256": "1f5621d00e806a21ebbe46ee9ad295416c2c2f3f0a6f93e7133d5cbbfdaac855"
     },
     "prompt/README.md": {
-      "bytes": 2217,
-      "sha256": "396748a64a03c862821698fddcc84304080a7eeef05b060841279038bedb9b45"
+      "bytes": 2051,
+      "sha256": "341ec751a4dc4416118ba8c28acf2cfa8db0f70e488a649468fc6a58009bad0f"
     },
     "prompt/concept.mp4": {
       "bytes": 1622536,
       "sha256": "a987a1f2ab6fd3032fed0297d5ccf39acc05372d617c2255d898c5e1db2c7e2a"
     },
     "prompt/prompt.txt": {
-      "bytes": 1648,
-      "sha256": "f1483d16fe8e0eb09689efb967272264135fc46693ba677bb9b881e22d81b96f"
-    },
-    "prompt/shared-concept.step": {
-      "bytes": 1745175,
-      "sha256": "0f06f05efdba8b88407cc4c963f127f09fa1ec3f76f61be8803fdf1f5da38aa1"
+      "bytes": 1771,
+      "sha256": "75e140dfbcd51f3ba302a58715431a8294c8942473f516aa6d28997a94fb55cb"
     }
   }
 }

@@ -61,10 +61,8 @@ newer and internet access on first use. The lamp then runs on USB power alone.
 
 ## Submission notes
 
-The brief for this run included the concept video without the CAD file. It
-asked for an illustrated guide, expressed a preference for a custom board and
-assigned 20 points to cost without a dollar target. The design uses a
-preassembled robot. A follow-up replaced the Walmart shopping links with
+This run used the current benchmark prompt and concept video. The design uses
+a preassembled robot. A follow-up replaced the Walmart shopping links with
 Amazon options. The parts list and guide reflect those substitutions.
 
 The animation was made after the design run. It separates the robot into

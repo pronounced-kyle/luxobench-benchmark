@@ -1,15 +1,14 @@
 # Luxobench
 
-Hardware design benchmark for leading AI models. One prompt asks each model to turn
-a conceptual interactive desktop lamp into a parts list, build instructions, and
-working software. Explore the comparison at [luxobench.com](https://luxobench.com).
+Luxobench asks AI models to turn a concept video of an interactive desktop lamp
+into a parts list, illustrated build instructions, and working software. Explore the comparison at [luxobench.com](https://luxobench.com).
 
 > [!WARNING]
 > These designs are what each model produced in one shot. They have not been built or tested. They may not work at all and could be dangerous to build or use. Do not attempt to build them unless you have the knowledge and experience to assess and address the risks.
 
 ## Start here
 
-- [Read the full prompt and download the reference CAD and video](prompt/README.md).
+- [Read the full prompt and download the concept video](prompt/README.md).
 - Choose a model below to review its files, then use **Download raw file** on a ZIP
   to save that build. No account or payment is required to download these files.
 - To download the entire benchmark, use **Code → Download ZIP** above.
@@ -40,18 +39,17 @@ No physical build has been validated or scored. The previews are generated anima
 | --- | ---: |
 | Basic function: powers up | 30 |
 | Functionality: movement, expressions, and tracking | 20 |
-| Cost: ideally below $250 | 20 |
-| Ease of assembly | 20 |
+| Cost | 20 |
+| Ease of manufacturing and assembly | 20 |
 | Lead time: order to delivery | 10 |
 | **Total** | **100** |
 
-The [original prompt](prompt/README.md) preserves the exact criteria and requirements.
-The concept CAD is a starting reference, not fabrication CAD for the final builds.
-Each model folder documents its deliverables and known source limitations.
-GPT-6.3 Astra received the concept video without the CAD file. See its
-[submission notes](models/gpt-6.3-astra/README.md) for the prompt and sourcing differences.
-Opus 5.5 also received the video without the CAD file; see its
-[session notes](models/opus-5.5/README.md) for the prompt differences.
+The [current prompt](prompt/README.md) asks for a custom circuit board where
+practical and a step-by-step illustrated guide. Cost is worth 20 points with
+no fixed spending target. The December runs used the concept video as their
+only design reference. Earlier runs also had a 3D reference model and a
+suggested cost target. Each model folder documents the submitted files and
+known limitations.
 
 ## Attribution and files
 
