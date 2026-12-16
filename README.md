@@ -16,13 +16,15 @@ working software. Explore the comparison at [luxobench.com](https://luxobench.co
 
 ## Model responses
 
-| Model | Design | Parts estimate (USD) | Lead estimate | Files |
-| --- | --- | ---: | --- | --- |
-| [Fable 5.1](models/fable-5.1/README.md) | Luma | $231.86 | 2–5 days | [Build package](models/fable-5.1/all-files.zip) |
-| [GPT-6 Astra](models/gpt-6-astra/README.md) | Luma Mini | $193.79 | 1–3 weeks | [Build package](models/gpt-6-astra/all-files.zip) |
-| [Grok 4.6](models/grok-4.6/README.md) | LUNA | $166.85 | 3–8 days | [Build package](models/grok-4.6/all-files.zip) |
-| [GPT-6.3 Astra](models/gpt-6.3-astra/README.md) | Luma | $157.16 | 1–2 weeks | [Build package](models/gpt-6.3-astra/all-files.zip) |
-| [Opus 5.5](models/opus-5.5/README.md) | LUMA | $325.02 | 11–15 days | [Build package](models/opus-5.5/all-files.zip) |
+Models are listed newest first by public release date.
+
+| Model | Released | Design | Parts estimate (USD) | Lead estimate | Files |
+| --- | --- | --- | ---: | --- | --- |
+| [GPT-6.3 Astra](models/gpt-6.3-astra/README.md) | 2026-12-11 | Luma | $157.16 | 1–2 weeks | [Build package](models/gpt-6.3-astra/all-files.zip) |
+| [Opus 5.5](models/opus-5.5/README.md) | 2026-09-22 | LUMA | $325.02 | 11–15 days | [Build package](models/opus-5.5/all-files.zip) |
+| [GPT-6 Astra](models/gpt-6-astra/README.md) | 2026-09-03 | Luma Mini | $193.79 | 1–3 weeks | [Build package](models/gpt-6-astra/all-files.zip) |
+| [Fable 5.1](models/fable-5.1/README.md) | 2026-09-01 | Luma | $231.86 | 2–5 days | [Build package](models/fable-5.1/all-files.zip) |
+| [Grok 4.6](models/grok-4.6/README.md) | 2026-08-12 | LUNA | $166.85 | 3–8 days | [Build package](models/grok-4.6/all-files.zip) |
 
 Estimates exclude tax, shipping, and import charges. Fable 5.1 and GPT-6 Astra
 prices are from September 11, 2026. Grok's undated estimates were imported
